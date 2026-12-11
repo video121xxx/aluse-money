@@ -268,7 +268,7 @@
     <span class="badge"><span class="dot"></span> Open in Telegram: <a href="https://t.me/alusemoney_bot" target="_blank" rel="noopener" style="color:var(--blue-d)">@alusemoney_bot</a></span>
     <h1>Small tasks,<br><span class="hl">real earnings</span> —<br>inside Telegram.</h1>
     <p class="lead">Do a small task in your free time, watch <b>5–10 rewarded ads</b> to complete it, and earn
-      <b>coins</b> — <b>100 coins = $1</b>. You receive <b>50%</b> of each ad's revenue in coins, and once your
+      <b>coins</b> — <b>100 coins = $1</b>. You earn coins for every ad you watch in full, and once your
       balance reaches <b>1,000 coins ($10)</b> you can withdraw in <b>USDT (BEP20)</b>. Referrals earn an extra
       <b>10% lifetime commission</b> on a friend's coin earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
     <div class="steps">
@@ -278,7 +278,7 @@
       <div class="step"><div class="n">2</div><div><b>Do tasks, watch ads</b>
         <p>Pick a task and watch <b>5–10 rewarded ads</b> with it. Coins are credited only after an ad is watched in full.</p></div></div>
       <div class="step"><div class="n">3</div><div><b>Earn coins — 100 coins = $1</b>
-        <p>You get <b>50%</b> of every ad's revenue in coins, roughly <b>0.1–0.3 coins per ad</b> depending on the ad and country.</p></div></div>
+        <p>You earn coins for every ad you watch in full. The coins are added to your balance as soon as the ad finishes.</p></div></div>
       <div class="step"><div class="n">4</div><div><b>Refer friends — 10% + $10 bonus</b>
         <p>Whatever coins a friend earns, you get an extra <b>10% for life</b> — nothing is deducted from your friend.
         When <b>10 friends become active</b> (each first earns <b>100 coins / $1</b>), you receive a
@@ -346,7 +346,7 @@
 
         <div class="card">
           <h3>How does it work?</h3>
-          <p>1. Pick a small task in your free time &nbsp;·&nbsp; 2. Watch <b>5–10 ads</b> with the task — you will receive <b>50%</b> of each ad's revenue in coins (<b>100 coins = $1</b>) &nbsp;·&nbsp;
+          <p>1. Pick a small task in your free time &nbsp;·&nbsp; 2. Watch <b>5–10 ads</b> with the task and earn coins for every ad you watch in full (<b>100 coins = $1</b>) &nbsp;·&nbsp;
              3. Once your balance reaches <b>1,000 coins ($10)</b>, withdraw in <b>USDT crypto (BEP20)</b> &nbsp;·&nbsp;
              4. Refer friends — you get an extra <b>10% lifetime</b> share of their earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
         </div>
@@ -363,9 +363,8 @@
           <button class="chip" data-filter="skill">Skill</button>
         </div>
         <div id="taskList"></div>
-        <p class="hint">The reward is not fixed: you receive <b>50%</b> of the revenue from each ad in coins
-          (<b>100 coins = $1</b>), roughly <b>0.1–0.3 coins per ad</b>. The actual amount depends on the ad and your
-          country (GEO). Coins are credited only after an ad is watched in full.</p>
+        <p class="hint">Each task shows the coins you can earn. Coins are credited only after an ad is
+          watched in full (<b>100 coins = $1</b>).</p>
       </section>
 
       <!-- REFERRAL -->
@@ -477,7 +476,7 @@
         <div class="card">
           <h3>Coin rules</h3>
           <ul class="road">
-            <li class="done"><span class="st">¢</span><div><b>100 coins = $1</b><span>You receive 50% of every ad's revenue in coins, roughly 0.1–0.3 coins per ad.</span></div></li>
+            <li class="done"><span class="st">¢</span><div><b>100 coins = $1</b><span>Earn coins by completing tasks and watching ads in full.</span></div></li>
             <li class="done"><span class="st">✓</span><div><b>Withdraw at 1,000 coins</b><span>Minimum withdrawal is 1,000 coins ($10), paid in USDT on the BEP20 network.</span></div></li>
             <li class="done"><span class="st">%</span><div><b>Referral: 10% for life</b><span>Plus a 1,000 coins ($10) bonus when 10 friends become active (each first earns 100 coins).</span></div></li>
           </ul>
@@ -524,7 +523,7 @@
     <p class="desc" id="sheetDesc"></p>
     <div id="sheetBody"></div>
     <div class="adreq"><span>Ads to watch for the reward</span><b id="sheetAds">0/5 ads</b></div>
-    <div class="reward"><span>Reward · 50% of ad revenue</span><b id="sheetReward">~1 coin</b></div>
+    <div class="reward"><span>Reward for this task</span><b id="sheetReward">~1 coin</b></div>
     <button class="primary" id="sheetAction" style="margin-top:0">Start</button>
     <p class="hint" id="sheetHint"></p>
   </div>
@@ -555,11 +554,9 @@
   var MILESTONE_FRIENDS = 10;
   var ACTIVE_FRIEND_COINS = 100;                   // friend's first $1
   var MILESTONE_BONUS_COINS = 10 * COINS_PER_DOLLAR;  // $10 = 1,000 coins
-  /* Reward model: 50% of each ad's revenue goes to the user in coins.
-     Rewarded-ad revenue is roughly $0.002-$0.006 per ad, so the user
-     share is roughly $0.001-$0.003 = 0.1-0.3 coins per ad at
-     100 coins = $1. The exact coin amount for a watched ad must come
-     from the real ad revenue / backend, never be invented here. */
+  /* Reward model: users earn coins for every rewarded ad watched in
+     full, at 100 coins = $1. The exact coin amount for a watched ad
+     must come from the backend, never be invented here. */
 
   /* ============================================================
      MONETAG_SDK — integration point
@@ -571,7 +568,7 @@
        1. Add the SDK script tag to the page <head>.
        2. Define window.ALUSE_SHOW_REWARDED_AD = function(){ ... }
           returning a Promise that resolves with the coins earned
-          (50% of that ad's revenue, confirmed by the backend) only
+          (confirmed by the backend) only
           after the Rewarded Interstitial is watched in full, and
           rejects if the ad is closed early or fails to load.
        3. showRewardedAd() below then credits real coins; until
@@ -682,7 +679,7 @@
      q:"What is the capital of India?",
      options:["Mumbai","Kolkata","New Delhi","Chennai"]},
     {id:"refer", cat:"skill", icon:"friend", title:"Bonus round: invite a friend", meta:"Bonus · invite + ads", ads:8, type:"timer", secs:3,
-     desc:"Invite a friend with your tracked referral link from the Refer tab: you earn an extra 10% of their coin earnings for life, plus a $10 (1,000 coins) bonus when 10 friends become active (each first earns 100 coins). This round also pays 50% of its ad revenue in coins."}
+     desc:"Invite a friend with your tracked referral link from the Refer tab: you earn an extra 10% of their coin earnings for life, plus a $10 (1,000 coins) bonus when 10 friends become active (each first earns 100 coins). This round also earns you coins for its ads."}
   ];
 
   /* ---------- State: balance starts at 0 coins ---------- */
@@ -817,7 +814,7 @@
       if(!amt.value) amt.value = (bal / COINS_PER_DOLLAR).toFixed(2);
     }else{
       alertBox.innerHTML = '<div class="alert warn">You need ' + coins(left) +
-        ' more to withdraw. Earn coins from tasks and ads — you receive 50% of every ad\'s revenue, and 100 coins = $1.</div>';
+        ' more to withdraw. Earn coins from tasks and ads — 100 coins = $1.</div>';
       document.getElementById("paySubmit").disabled = true;
       document.getElementById("payHint").textContent = "This button will unlock once your balance reaches 1,000 coins ($10).";
     }
@@ -959,7 +956,7 @@
     var hint = document.getElementById("sheetHint");
     document.getElementById("sheetDesc").textContent =
       "Task complete! Now watch " + task.ads +
-      " rewarded ads for your reward. You receive 50% of each ad's revenue in coins (roughly 0.1–0.3 coins per ad; 100 coins = $1).";
+      " rewarded ads for your reward. You earn coins for every ad you watch in full (100 coins = $1).";
     hint.textContent = "Coins are credited only after an ad is watched in full. If you close this midway, your ad progress for this task will reset.";
 
     function paint(){
@@ -1003,7 +1000,7 @@
   /* Real rewarded ad only: window.ALUSE_SHOW_REWARDED_AD is defined
      when the Monetag SDK snippet is added (see MONETAG_SDK note at
      the top). It must resolve with the coins earned for that ad,
-     confirmed from real ad revenue. Without it, nothing is credited. */
+     confirmed by the backend. Without it, nothing is credited. */
   function showRewardedAd(onRewarded, onUnavailable){
     if(typeof window.ALUSE_SHOW_REWARDED_AD !== "function"){ onUnavailable(); return; }
     var result;
@@ -1073,7 +1070,7 @@
   });
   function copyInviteMsg(){
     var msg = "Join me on ALUSE MONEY on Telegram and earn coins by doing small tasks and watching ads! " +
-      "100 coins = $1, you receive 50% of every ad's revenue, and at 1,000 coins ($10) you can withdraw in USDT (BEP20). " +
+      "100 coins = $1, and at 1,000 coins ($10) you can withdraw in USDT (BEP20). " +
       "Join with my referral link: " + REFERRAL_LINK;
     copyText(msg, "Invite message copied!");
   }
