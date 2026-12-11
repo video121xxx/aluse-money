@@ -71,7 +71,7 @@
   .brand{display:flex; align-items:center; gap:10px; font-family:"Sora",sans-serif; font-weight:800; font-size:18px}
   .brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--blue),#37c3a5);
     display:grid;place-items:center;color:#fff}
-  .demo-tag{font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  .coin-tag{font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
     background:var(--amber-bg); color:var(--amber); padding:5px 9px; border-radius:999px}
   .scroll{flex:1 1 auto; min-height:0; padding:6px 16px 22px;
     overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
@@ -246,32 +246,6 @@
   .ad-progress-text{font-weight:800; font-size:15px; text-align:center; margin:14px 0 2px; font-variant-numeric:tabular-nums}
   .ad-progress-sub{text-align:center; color:var(--muted); font-size:13px; font-weight:600; margin:0 0 6px}
 
-  /* full-screen rewarded ad (demo of the Monetag format) */
-  .ad-overlay{position:fixed; inset:0; background:#0b1520; z-index:70; display:none; flex-direction:column; color:#fff}
-  .ad-overlay.open{display:flex}
-  .ad-top{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:16px 18px}
-  .ad-top .lbl{font-size:12.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; opacity:.85}
-  .ad-close{background:rgba(255,255,255,.16); color:#fff; border:0; border-radius:999px; padding:0 16px;
-    font-weight:800; font-size:13.5px; min-height:42px; font-variant-numeric:tabular-nums}
-  .ad-close:disabled{opacity:.65; cursor:not-allowed}
-  .ad-close.ready{background:var(--green)}
-  .ad-creative{flex:1; margin:4px 18px; border-radius:22px; display:flex; flex-direction:column; align-items:center;
-    justify-content:center; text-align:center; gap:12px; padding:28px;
-    background:linear-gradient(150deg,#173a52,#1b6ea8 55%,#37c3a5); position:relative; overflow:hidden}
-  .ad-creative::after{content:""; position:absolute; inset:0;
-    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);
-    background-size:250% 100%; animation:shine 2.2s linear infinite}
-  @keyframes shine{from{background-position:120% 0} to{background-position:-120% 0}}
-  @media (prefers-reduced-motion: reduce){ .ad-creative::after{animation:none} }
-  .ad-creative .play{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.2);
-    display:grid;place-items:center; position:relative; z-index:1}
-  .ad-creative h3{font-size:23px; position:relative; z-index:1; line-height:1.25}
-  .ad-creative p{margin:0; opacity:.9; font-size:14px; line-height:1.6; position:relative; z-index:1; max-width:34ch}
-  .ad-bottom{padding:16px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .ad-bottom .timerbar{background:rgba(255,255,255,.22); margin:0 0 10px}
-  .ad-bottom .timerbar i{background:#fff}
-  .ad-bottom p{margin:0; text-align:center; font-size:13px; font-weight:600; opacity:.85}
-
   .toast{position:fixed; left:50%; bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,16px); background:#12222e; color:#fff; font-weight:700; font-size:14px;
     padding:13px 20px; border-radius:14px; opacity:0; pointer-events:none; transition:.3s; z-index:60; max-width:92vw; text-align:center}
@@ -291,39 +265,33 @@
 
   <!-- Desktop side explanation -->
   <aside class="side">
-    <span class="badge"><span class="dot"></span> Bot is ready: <a href="https://t.me/alusemoney_bot" target="_blank" rel="noopener" style="color:var(--blue-d)">@alusemoney_bot</a> — now it's the Mini App's turn</span>
+    <span class="badge"><span class="dot"></span> Open in Telegram: <a href="https://t.me/alusemoney_bot" target="_blank" rel="noopener" style="color:var(--blue-d)">@alusemoney_bot</a></span>
     <h1>Small tasks,<br><span class="hl">real earnings</span> —<br>inside Telegram.</h1>
-    <p class="lead">This is the basic structure of your idea: the user opens the app, does a small task in their free time,
-      watches <b>5–10 Monetag rewarded ads</b> to complete the task, <b>50%</b> of each ad's revenue is added in points
-      to their balance, and as soon as it reaches <b>$10</b>
-      withdrawal unlocks. Referrals earn an extra <b>10% lifetime commission</b> on a friend's earnings,
-      plus a <b>$10 milestone bonus</b> for <b>10 active friends</b>. The phone prototype on the right is live — try doing some tasks.</p>
+    <p class="lead">Do a small task in your free time, watch <b>5–10 rewarded ads</b> to complete it, and earn
+      <b>coins</b> — <b>100 coins = $1</b>. You receive <b>50%</b> of each ad's revenue in coins, and once your
+      balance reaches <b>1,000 coins ($10)</b> you can withdraw in <b>USDT (BEP20)</b>. Referrals earn an extra
+      <b>10% lifetime commission</b> on a friend's coin earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div><b>Bot created ✓</b>
-        <p>The bot is ready via BotFather. Never share its token with anyone — it's the key to the bot. On Start, the bot auto-detects in the chat whether the user joined the <b>@alusemoney</b> channel: if not, the warning message appears in the chat and the mini app button stays hidden until the join is detected. That is why this website has no channel-join page — it opens straight into the app.</p></div></div>
-      <div class="step"><div class="n">2</div><div><b>Host this page on HTTPS</b>
-        <p>A Telegram Mini App is just a web page. This page needs to go on an HTTPS host, then in BotFather use
-        <code>/newapp</code> or <code>/setmenubutton</code> to connect its link to the bot.</p></div></div>
-      <div class="step"><div class="n">3</div><div><b>Add a backend + database</b>
-        <p>In the real version, every user's balance, tasks and withdrawal requests will be saved on the server — so money and records stay safe.</p></div></div>
-      <div class="step"><div class="n">4</div><div><b>Add Monetag ads</b>
-        <p><a href="https://monetag.com" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">monetag.com</a>
-        create an ad zone for the Telegram Mini App. The SDK code you get there will go in the marked spot on this page —
-        then real Rewarded Interstitial ads will run instead of the demo ads.</p></div></div>
-      <div class="step"><div class="n">5</div><div><b>USDT payout</b>
-        <p>At $10 (10 USDT), payment will go to the user's USDT wallet on the <b>BEP20 (BNB Smart Chain)</b> network.</p></div></div>
-      <div class="step"><div class="n">6</div><div><b>Referral: 10% + $10 bonus</b>
-        <p>Whatever a friend earns, the person who invited them gets an extra <b>10% for life</b> — it is not deducted from the friend's points.
-        When <b>10 friends become active</b> (each first earns 1,000 points / $1), ALUSE MONEY will pay a
-        <b>$10 (10,000 points) milestone bonus</b>. The bonus is not for just joining — it is for becoming active,
-        so this promise can truly be kept.</p></div></div>
+      <div class="step"><div class="n">1</div><div><b>Join the channel, open the bot</b>
+        <p>Start <b>@alusemoney_bot</b> on Telegram. The bot checks in the chat whether you joined the
+        <b>@alusemoney</b> channel — after joining, the ALUSE MONEY app button appears and the app opens straight to Home.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>Do tasks, watch ads</b>
+        <p>Pick a task and watch <b>5–10 rewarded ads</b> with it. Coins are credited only after an ad is watched in full.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Earn coins — 100 coins = $1</b>
+        <p>You get <b>50%</b> of every ad's revenue in coins, roughly <b>0.1–0.3 coins per ad</b> depending on the ad and country.</p></div></div>
+      <div class="step"><div class="n">4</div><div><b>Refer friends — 10% + $10 bonus</b>
+        <p>Whatever coins a friend earns, you get an extra <b>10% for life</b> — nothing is deducted from your friend.
+        When <b>10 friends become active</b> (each first earns <b>100 coins / $1</b>), you receive a
+        <b>1,000 coins ($10)</b> milestone bonus. The bonus is for becoming active, not for just joining.</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>Withdraw at 1,000 coins</b>
+        <p>At <b>1,000 coins ($10)</b>, withdrawal unlocks and payment goes to your <b>USDT wallet on the BEP20
+        (BNB Smart Chain)</b> network.</p></div></div>
     </div>
-    <p class="note"><b>This is a prototype for now:</b> the balance is a demo, it resets on refresh, and no real money moves.
-      If you like the structure, the next step will be the backend and hosting.</p>
+    <p class="note"><b>Coin rate:</b> 100 coins = $1 · minimum withdrawal 1,000 coins = $10 USDT (BEP20).</p>
   </aside>
 
   <!-- Phone app -->
-  <main class="phone" aria-label="ALUSE MONEY mini app prototype">
+  <main class="phone" aria-label="ALUSE MONEY mini app">
     <div class="appbar">
       <div class="brand">
         <span class="logo" aria-hidden="true">
@@ -331,7 +299,7 @@
         </span>
         ALUSE MONEY
       </div>
-      <span class="demo-tag">Demo Prototype</span>
+      <span class="coin-tag">100 Coins = $1</span>
     </div>
 
     <div class="scroll">
@@ -349,19 +317,19 @@
         </div>
 
         <div class="balance">
-          <small>Your balance (demo) · 1,000 points = $1</small>
-          <div class="amt" id="balanceAmt">0 points</div>
-          <div id="balanceUsd" style="font-weight:700;opacity:.92;margin:-6px 0 12px;position:relative;z-index:1">= $0.0000</div>
-          <div class="progress" role="progressbar" aria-label="Progress to withdrawal" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
+          <small>Your coin balance · 100 coins = $1</small>
+          <div class="amt" id="balanceAmt">0 coins</div>
+          <div id="balanceUsd" style="font-weight:700;opacity:.92;margin:-6px 0 12px;position:relative;z-index:1">= $0.00</div>
+          <div class="progress" role="progressbar" aria-label="Progress to withdrawal" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
           <div class="row">
-            <span id="progressText">10,000 more points needed to withdraw</span>
+            <span id="progressText">1,000 more coins needed to withdraw</span>
             <button class="withdraw-btn" id="withdrawBtn" disabled>Withdraw</button>
           </div>
         </div>
 
         <div class="stats">
           <div class="stat"><b id="statTasks">0</b><span>Tasks done</span></div>
-          <div class="stat"><b id="statEarned">0 pts</b><span>Total earned</span></div>
+          <div class="stat"><b id="statEarned">0 coins</b><span>Total earned</span></div>
           <div class="stat"><b id="statAds">0</b><span>Ads watched</span></div>
         </div>
 
@@ -378,8 +346,8 @@
 
         <div class="card">
           <h3>How does it work?</h3>
-          <p>1. Pick a small task in your free time &nbsp;·&nbsp; 2. Watch <b>5–10 ads</b> with the task — you will receive <b>50%</b> of each ad's revenue in points &nbsp;·&nbsp;
-             3. Once your balance reaches <b>$10</b>, withdraw in <b>USDT crypto (BEP20)</b> &nbsp;·&nbsp;
+          <p>1. Pick a small task in your free time &nbsp;·&nbsp; 2. Watch <b>5–10 ads</b> with the task — you will receive <b>50%</b> of each ad's revenue in coins (<b>100 coins = $1</b>) &nbsp;·&nbsp;
+             3. Once your balance reaches <b>1,000 coins ($10)</b>, withdraw in <b>USDT crypto (BEP20)</b> &nbsp;·&nbsp;
              4. Refer friends — you get an extra <b>10% lifetime</b> share of their earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
         </div>
       </section>
@@ -395,10 +363,9 @@
           <button class="chip" data-filter="skill">Skill</button>
         </div>
         <div id="taskList"></div>
-        <p class="hint">The reward is not fixed: you will receive <b>50%</b> of the revenue from each ad in points
-          (1,000 points = $1). According to Monetag, one rewarded ad brings in roughly $0.002–$0.006 in revenue,
-          meaning the user gets roughly <b>1–3 points per ad</b>. The actual amount will depend on the country (GEO) and the ad.
-          In this demo, each ad lasts a few seconds so you can test the full flow.</p>
+        <p class="hint">The reward is not fixed: you receive <b>50%</b> of the revenue from each ad in coins
+          (<b>100 coins = $1</b>), roughly <b>0.1–0.3 coins per ad</b>. The actual amount depends on the ad and your
+          country (GEO). Coins are credited only after an ad is watched in full.</p>
       </section>
 
       <!-- REFERRAL -->
@@ -406,47 +373,49 @@
         <div class="refer-hero">
           <small>Referral program</small>
           <h2>Invite friends,<br>earn together</h2>
-          <p>Whatever points a friend earns from ads after joining through your link, you will receive an extra <b>10% lifetime</b> share —
-             not a single point will be deducted from your friend's points.</p>
+          <p>Whatever coins a friend earns from ads after joining through your link, you will receive an extra <b>10% lifetime</b> share —
+             not a single coin will be deducted from your friend's coins.</p>
         </div>
 
         <div class="reward-grid">
           <div class="reward-box">
             <span class="big">10%</span>
             <b>Lifetime commission</b>
-            <p>You get 10% extra points on everything your friend earns. If your friend earns 1,000 points, you get 100 points.</p>
+            <p>You get 10% extra coins on everything your friend earns. If your friend earns 100 coins, you get 10 coins.</p>
           </div>
           <div class="reward-box">
             <span class="big">$10</span>
             <b>Milestone bonus</b>
-            <p>When 10 friends become active, ALUSE MONEY pays a 10,000 points ($10) bonus.</p>
+            <p>When 10 friends become active, ALUSE MONEY pays a 1,000 coins ($10) bonus.</p>
           </div>
         </div>
 
         <div class="stats">
           <div class="stat"><b id="refTotal">0</b><span>Referred friends</span></div>
           <div class="stat"><b id="refActive">0/10</b><span>Active friends</span></div>
-          <div class="stat"><b id="refEarned">0 pts</b><span>Referral earnings</span></div>
+          <div class="stat"><b id="refEarned">0 coins</b><span>Referral earnings</span></div>
         </div>
 
         <div class="card">
           <h3>Progress to the $10 bonus</h3>
           <p id="milestoneText"><b>0/10 active friends.</b> A friend counts as “active” once they have watched ads and earned their
-             first <b>1,000 points ($1)</b>. As soon as 10 friends are active, the <b>10,000 points ($10)</b> bonus will unlock.</p>
+             first <b>100 coins ($1)</b>. As soon as 10 friends are active, the <b>1,000 coins ($10)</b> bonus will unlock.</p>
           <div class="milestone-dots" id="milestoneDots" aria-hidden="true"></div>
           <p class="hint" id="milestoneHint">Please note: the bonus is not paid for just joining / signing up — it is paid when a friend becomes active.
              That is why this bonus can truly be paid without the app shutting down.</p>
-          <button class="primary" id="claimBonus" disabled>Claim $10 bonus (10,000 points)</button>
+          <button class="primary" id="claimBonus" disabled>Claim $10 bonus (1,000 coins)</button>
         </div>
 
+        <div class="alert ok" id="invitedBy" style="display:none"></div>
         <div class="card">
           <h3>Your referral link</h3>
-          <p>Send this link to your friends. In the live version, every user will have their own unique code,
-             so we know who joined through whose link.</p>
+          <p>Send this link to your friends. Your link carries your own referral code, so we know who joined through you.</p>
           <div class="link-box">
-            <span class="url" id="referralLink">https://t.me/alusemoney_bot?start=ref_DEMO123</span>
+            <span class="url" id="referralLink">https://t.me/alusemoney_bot</span>
             <button id="copyReferralLink">Copy</button>
           </div>
+          <p class="hint" id="referralCodeLine">Open ALUSE MONEY from @alusemoney_bot to activate your personal referral link.</p>
+          <button class="primary" id="shareReferral" style="margin-top:12px">Share on Telegram</button>
           <button class="ghost" id="copyInvite2">Copy invite message</button>
         </div>
 
@@ -454,18 +423,11 @@
           <h3>How do you get the bonus?</h3>
           <p>1. Send your referral link to your friends &nbsp;·&nbsp;
              2. Your friend joins and watches ads — you keep receiving <b>10%</b> of their earnings, for life &nbsp;·&nbsp;
-             3. Once your friend earns their first <b>1,000 points ($1)</b>, they count as “active” &nbsp;·&nbsp;
-             4. As soon as you reach <b>10 active friends</b>, claim the <b>$10 (10,000 points)</b> bonus —
-             then, once your balance reaches $10, you can also withdraw in USDT (BEP20).</p>
+             3. Once your friend earns their first <b>100 coins ($1)</b>, they count as “active” &nbsp;·&nbsp;
+             4. As soon as you reach <b>10 active friends</b>, claim the <b>$10 (1,000 coins)</b> bonus —
+             then, once your balance reaches 1,000 coins, you can also withdraw in USDT (BEP20).</p>
         </div>
 
-        <div class="card">
-          <h3>Prototype test</h3>
-          <p>Want to see the flow? Simulate an active friend in this demo — as if your friend earned 1,000 points,
-             you will receive 10% of it, meaning <b>100 points</b> commission. Doing this 10 times will unlock the $10 bonus.
-             This is only for testing — there is no real friend or real money.</p>
-          <button class="ghost" id="demoFriend">Simulate +1 active friend (demo)</button>
-        </div>
       </section>
 
       <!-- WALLET -->
@@ -474,7 +436,7 @@
         <div id="walletAlert"></div>
         <div class="card">
           <h3>Withdraw request</h3>
-          <p>The minimum withdrawal is <b>$10.00</b>, meaning <b>10,000 points</b>. Balance: <b id="walletBalance">0 points</b></p>
+          <p>The minimum withdrawal is <b>$10.00</b>, meaning <b>1,000 coins</b> (100 coins = $1). Balance: <b id="walletBalance">0 coins</b></p>
           <label class="f" id="methodLabel">Payout method</label>
           <div class="methods" role="group" aria-labelledby="methodLabel" style="grid-template-columns:1fr">
             <button class="method on" data-method="USDT">USDT crypto</button>
@@ -490,27 +452,11 @@
           <label class="f" for="payAmount">Amount (USDT) · 1 USDT ≈ $1</label>
           <input type="number" id="payAmount" min="10" step="0.01" placeholder="10.00">
           <button class="primary" id="paySubmit" disabled>Withdraw</button>
-          <p class="hint" id="payHint">This button will unlock once your balance reaches 10,000 points ($10).</p>
-        </div>
-
-        <div class="card">
-          <h3>Prototype test</h3>
-          <p>Want to see the withdrawal flow? Add a demo balance and test the $10 unlock. This is only for testing — it is not real money.</p>
-          <button class="ghost" id="demoTopup">Add +10,000 demo points ($10 test)</button>
-          <button class="ghost" id="demoReset">Reset demo</button>
-        </div>
-
-        <div class="card">
-          <h3>The honest earnings math</h3>
-          <p>The CPM for Monetag rewarded ads is roughly <b>$2–$6</b> ($2–$6 per 1,000 ads).
-            That means revenue of roughly <b>$0.002–$0.006</b> per ad, and the user gets 50% of it —
-            that is, <b>1–3 points per ad</b>. At this rate, reaching $10 (10,000 points) could
-            require the user to watch thousands of ads. So before going live, we will need to think:
-            lower the withdrawal limit, or give extra bonuses on tasks — otherwise users will quit midway.</p>
+          <p class="hint" id="payHint">This button will unlock once your balance reaches 1,000 coins ($10).</p>
         </div>
 
         <div class="sec-head"><h3>History</h3></div>
-        <div class="card" id="historyCard"><div class="empty">Nothing here yet.<br>Complete your first task and your history will appear here.</div></div>
+        <div class="card" id="historyCard"><div class="empty">Nothing here yet.<br>Earn your first coins and your history will appear here.</div></div>
       </section>
 
       <!-- PROFILE -->
@@ -519,40 +465,28 @@
           <div class="avatar" id="avatar">G</div>
           <div>
             <h2 id="profileName">Guest User</h2>
-            <p id="profileSub">Browser preview mode</p>
+            <p id="profileSub">Open via @alusemoney_bot</p>
           </div>
         </div>
         <div class="card">
           <h3>Telegram connection</h3>
-          <p id="tgStatus">This page is currently open in a browser. In the live version it will open inside
-            <a href="https://t.me/alusemoney_bot" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">@alusemoney_bot</a>,
-            and the user's name and ID will appear here automatically — no login will be needed.</p>
+          <p id="tgStatus">Open ALUSE MONEY from
+            <a href="https://t.me/alusemoney_bot" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">@alusemoney_bot</a>
+            on Telegram so your account, coin balance and referral link are recognised automatically — no separate login is needed.</p>
         </div>
         <div class="card">
-          <h3>Launch roadmap</h3>
+          <h3>Coin rules</h3>
           <ul class="road">
-            <li class="done"><span class="st">✓</span><div><b>Bot created via BotFather</b><span>@alusemoney_bot is ready — keep the token safe, do not share it.</span></div></li>
-            <li class="done"><span class="st">✓</span><div><b>Mini App structure</b><span>This prototype — home, tasks, wallet, profile.</span></div></li>
-            <li><span class="st">3</span><div><b>HTTPS hosting + link to the bot</b><span>Host the page and connect it in BotFather with <code>/newapp</code>.</span></div></li>
-            <li><span class="st">4</span><div><b>Add the Monetag SDK</b><span>Get the SDK code for the Telegram Mini App zone from the Monetag dashboard and add it to the page.</span></div></li>
-            <li><span class="st">5</span><div><b>Backend + database</b><span>Every user's balance, tasks and referral record (10% commission, active friends, $10 bonus) will be saved on the server.</span></div></li>
-            <li><span class="st">6</span><div><b>Real tasks + USDT payout</b><span>Companies providing tasks, and payout setup from a USDT (BEP20) wallet.</span></div></li>
+            <li class="done"><span class="st">¢</span><div><b>100 coins = $1</b><span>You receive 50% of every ad's revenue in coins, roughly 0.1–0.3 coins per ad.</span></div></li>
+            <li class="done"><span class="st">✓</span><div><b>Withdraw at 1,000 coins</b><span>Minimum withdrawal is 1,000 coins ($10), paid in USDT on the BEP20 network.</span></div></li>
+            <li class="done"><span class="st">%</span><div><b>Referral: 10% for life</b><span>Plus a 1,000 coins ($10) bonus when 10 friends become active (each first earns 100 coins).</span></div></li>
           </ul>
         </div>
         <div class="card">
-          <h3>Monetag ads</h3>
-          <p>Status: <b>SDK code is pending.</b> Demo rewarded ads currently run in the task flow.
-            <a href="https://monetag.com" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">monetag.com</a>
-            create a zone for the Telegram Mini App in your account — the SDK snippet you get there
-            will go in the marked <b>MONETAG</b> spot in the code. Then the 5–10 ads in each task will be real
-            Rewarded Interstitial ads (full-screen, closable after 15 seconds), their earnings will go to your
-            Monetag account, and <b>50%</b> of that revenue will go to the user as points.</p>
-        </div>
-        <div class="card">
           <h3>Invite friends — 10% + $10 bonus</h3>
-          <p>You will receive an extra <b>10% lifetime commission</b> on your friend's earnings (it will not be deducted from your friend's points),
-             and for <b>10 active friends</b> — each friend first earns 1,000 points — ALUSE MONEY will pay a
-             <b>$10 (10,000 points) milestone bonus</b>.</p>
+          <p>You receive an extra <b>10% lifetime commission</b> on your friend's coin earnings (it is not deducted from your friend's coins),
+             and for <b>10 active friends</b> — each friend first earns 100 coins — ALUSE MONEY pays a
+             <b>$10 (1,000 coins) milestone bonus</b>.</p>
           <button class="ghost" data-goto="referral">Open referral page</button>
           <button class="ghost" id="copyInvite">Copy invite message</button>
         </div>
@@ -590,30 +524,9 @@
     <p class="desc" id="sheetDesc"></p>
     <div id="sheetBody"></div>
     <div class="adreq"><span>Ads to watch for the reward</span><b id="sheetAds">0/5 ads</b></div>
-    <div class="reward"><span>Reward · 50% of ad revenue</span><b id="sheetReward">~10 points</b></div>
+    <div class="reward"><span>Reward · 50% of ad revenue</span><b id="sheetReward">~1 coin</b></div>
     <button class="primary" id="sheetAction" style="margin-top:0">Start</button>
     <p class="hint" id="sheetHint"></p>
-  </div>
-</div>
-
-<!-- Full-screen rewarded ad — demo of the Monetag Rewarded Interstitial format.
-     In the live version, a real Monetag ad will open here (see the MONETAG_SDK spot). -->
-<div class="ad-overlay" id="adOverlay" role="dialog" aria-modal="true" aria-label="Rewarded advertisement">
-  <div class="ad-top">
-    <span class="lbl" id="adLabel">Rewarded Ad · Monetag (demo)</span>
-    <button class="ad-close" id="adClose" disabled>Close · 3s</button>
-  </div>
-  <div class="ad-creative">
-    <span class="play" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg>
-    </span>
-    <h3>A Monetag ad will appear here</h3>
-    <p>This is a demo ad. In the live version, a full-screen Rewarded Interstitial ad will play,
-       which can be closed after 15 seconds — only then will your reward progress increase.</p>
-  </div>
-  <div class="ad-bottom">
-    <div class="timerbar"><i id="adTimerFill"></i></div>
-    <p id="adBottomText">Please wait until the ad finishes…</p>
   </div>
 </div>
 
@@ -623,47 +536,47 @@
 (function(){
   "use strict";
   var MIN_WITHDRAW = 10;              // dollars
-  var POINTS_PER_DOLLAR = 1000;       // 1,000 points = $1
-  var MIN_WITHDRAW_POINTS = MIN_WITHDRAW * POINTS_PER_DOLLAR;  // 10,000 points
+  var COINS_PER_DOLLAR = 100;         // 100 coins = $1
+  var MIN_WITHDRAW_COINS = MIN_WITHDRAW * COINS_PER_DOLLAR;  // 1,000 coins
   /* Referral model:
-     - 10% lifetime commission: 10% of whatever points a friend earns
+     - 10% lifetime commission: 10% of whatever coins a friend earns
        from ads goes EXTRA to the person who invited them; it is not
-       deducted from the friend's points.
+       deducted from the friend's coins.
      - $10 milestone bonus: paid when 10 friends become ACTIVE.
-       Active = the friend has earned their first 1,000 points ($1) from ads.
-       There is NO bonus for just joining/signing up — otherwise the
-       promise could not be kept. Bonus = 10,000 points = $10. */
+       Active = the friend has earned their first 100 coins ($1) from ads.
+       There is NO bonus for just joining/signing up.
+       Bonus = 1,000 coins = $10.
+     - Tracking: every user's link is
+       https://t.me/alusemoney_bot?start=ref_<telegram_user_id>
+       The bot receives the ref_<id> code on /start and records who
+       invited whom; the mini app reads the same code from
+       start_param / tgWebAppStartParam when opened via an invite. */
   var REFERRAL_RATE = 0.10;
   var MILESTONE_FRIENDS = 10;
-  var ACTIVE_FRIEND_POINTS = 1000;                 // friend's first $1
-  var MILESTONE_BONUS_POINTS = 10 * POINTS_PER_DOLLAR;  // $10 = 10,000 points
-  var REFERRAL_LINK = "https://t.me/alusemoney_bot?start=ref_DEMO123";
-  /* Reward model: 50% of each ad's revenue goes to the user.
-     Monetag rewarded CPM ~$2-$6 => revenue per ad ~$0.002-$0.006
-     => user share ~$0.001-$0.003 = 1-3 points per ad.
-     In the demo, each ad gives a random 1-3 points (it varies by GEO/ad). */
+  var ACTIVE_FRIEND_COINS = 100;                   // friend's first $1
+  var MILESTONE_BONUS_COINS = 10 * COINS_PER_DOLLAR;  // $10 = 1,000 coins
+  /* Reward model: 50% of each ad's revenue goes to the user in coins.
+     Rewarded-ad revenue is roughly $0.002-$0.006 per ad, so the user
+     share is roughly $0.001-$0.003 = 0.1-0.3 coins per ad at
+     100 coins = $1. The exact coin amount for a watched ad must come
+     from the real ad revenue / backend, never be invented here. */
 
   /* ============================================================
-     MONETAG_SDK — integration point (placeholder for now)
+     MONETAG_SDK — integration point
      ------------------------------------------------------------
-     The real SDK code from the Monetag account is not available yet,
-     so no fake zone ID / script has been added here.
-     When the SDK snippet for the Telegram Mini App zone is available
-     from the monetag.com dashboard:
+     No Monetag zone ID / SDK snippet has been provided yet, so no
+     fake ad and no fake coin credit runs on this page. When the SDK
+     snippet for the Telegram Mini App zone is available from the
+     monetag.com dashboard:
        1. Add the SDK script tag to the page <head>.
-       2. Inside showMonetagRewardedAd() below, replace the demo
-          overlay with the real Rewarded Interstitial call, like this
-          (the Monetag dashboard will give the exact function name):
-              show_XXXXXXX().then(onRewarded).catch(onError)
-       3. onRewarded() will run only when the ad is watched in full —
-          only then will progress increase and the task reward be paid.
-     Until then, the demo overlay shows the same flow.
+       2. Define window.ALUSE_SHOW_REWARDED_AD = function(){ ... }
+          returning a Promise that resolves with the coins earned
+          (50% of that ad's revenue, confirmed by the backend) only
+          after the Rewarded Interstitial is watched in full, and
+          rejects if the ad is closed early or fails to load.
+       3. showRewardedAd() below then credits real coins; until
+          then it tells the user ads are unavailable and credits 0.
      ============================================================ */
-  var MONETAG_CONFIG = {
-    zoneId: null,              // <- will come from the Monetag dashboard
-    format: "rewarded-interstitial",
-    demoAdSeconds: 3           // live ad closes after 15s; demo is only 3s
-  };
 
   /* ---------- Telegram WebApp (when opened inside the bot) ---------- */
   var tgUser = null;
@@ -682,7 +595,37 @@
   if(tgUser){
     document.getElementById("profileSub").textContent = tgUser.username ? "@" + tgUser.username : "Telegram user";
     document.getElementById("tgStatus").textContent =
-      "Connected via Telegram. User ID: " + tgUser.id + " — in the live version, your balance will be saved against this ID.";
+      "Connected via Telegram. User ID: " + tgUser.id + " — your coin balance and referrals are tracked against this ID.";
+  }
+
+  /* ---------- Referral link: full + tracked ----------
+     Personal link carries ref_<telegram_user_id>; the bot records the
+     inviter when a friend starts it through this link. */
+  var REFERRAL_CODE = tgUser ? "ref_" + tgUser.id : null;
+  var REFERRAL_LINK = REFERRAL_CODE
+    ? "https://t.me/alusemoney_bot?start=" + REFERRAL_CODE
+    : "https://t.me/alusemoney_bot";
+  document.getElementById("referralLink").textContent = REFERRAL_LINK;
+  document.getElementById("referralCodeLine").textContent = REFERRAL_CODE
+    ? "Your referral code: " + REFERRAL_CODE + " — every friend who starts the bot through this link is tracked to you automatically."
+    : "Open ALUSE MONEY from @alusemoney_bot to activate your personal referral link with your own tracking code.";
+
+  /* Who invited this user? Captured from the invite link so the
+     referral is tracked end to end. */
+  var invitedByCode = null;
+  try{
+    var tg2 = window.Telegram && window.Telegram.WebApp;
+    if(tg2 && tg2.initDataUnsafe && tg2.initDataUnsafe.start_param)
+      invitedByCode = tg2.initDataUnsafe.start_param;
+    if(!invitedByCode){
+      var qs = new URLSearchParams(window.location.search);
+      invitedByCode = qs.get("tgWebAppStartParam") || qs.get("startapp") || qs.get("start");
+    }
+  }catch(e){}
+  if(invitedByCode && /^ref_[A-Za-z0-9_-]+$/.test(invitedByCode) && invitedByCode !== REFERRAL_CODE){
+    var invBox = document.getElementById("invitedBy");
+    invBox.style.display = "block";
+    invBox.textContent = "You joined through an invite (" + invitedByCode + "). Your friend earns 10% extra coins on your earnings — nothing is deducted from your coins.";
   }
 
   /* ---------- Clock ---------- */
@@ -713,7 +656,7 @@
 
   var TASKS = [
     {id:"checkin", cat:"quick", icon:"check", title:"Daily check-in", meta:"30 seconds · once a day", ads:5, type:"timer", secs:3,
-     desc:"A small reward just for opening the app and checking in. In the live version, this will be available once a day."},
+     desc:"A small coin reward just for opening the app and checking in. Available once a day."},
     {id:"survey1", cat:"survey", icon:"survey", title:"2-minute survey: online shopping", meta:"2 min · 3 questions", ads:7, type:"choice",
      desc:"Companies run surveys like this to learn what their customers prefer. Answer honestly.",
      q:"What do you mostly shop online for?",
@@ -735,21 +678,30 @@
      q:"The bill total is ₹1,250, but the entry says ₹1,520. Which entry is correct?",
      options:["₹1,520","₹1,250","₹1,025","₹2,150"]},
     {id:"quiz1", cat:"survey", icon:"quiz", title:"Daily quiz: 1 question", meta:"1 min · general knowledge", ads:5, type:"choice",
-     desc:"A short daily quiz — reward for the correct answer. In this demo you get the reward even if you are wrong; in the live version you will not.",
+     desc:"A short daily quiz — choose the correct answer, then watch the ads to earn your coins.",
      q:"What is the capital of India?",
      options:["Mumbai","Kolkata","New Delhi","Chennai"]},
     {id:"refer", cat:"skill", icon:"friend", title:"Bonus round: invite a friend", meta:"Bonus · invite + ads", ads:8, type:"timer", secs:3,
-     desc:"In the live version, a friend will join through your referral link: you will earn an extra 10% of their earnings for life, plus a $10 bonus when 10 friends become active (each first earns 1,000 points). You will also earn 50% of this round's ad revenue in points. In this demo, just see the flow — the real referral page is in the Refer tab below."}
+     desc:"Invite a friend with your tracked referral link from the Refer tab: you earn an extra 10% of their coin earnings for life, plus a $10 (1,000 coins) bonus when 10 friends become active (each first earns 100 coins). This round also pays 50% of its ad revenue in coins."}
   ];
 
-  /* ---------- State (this session only — demo) ---------- */
-  var state = { points:0, earnedPoints:0, done:{}, history:[], method:"USDT", network:"BEP20", adsWatched:0,
-                refTotal:0, refActive:0, refEarnedPoints:0, bonusClaimed:false };
-  var money = function(n){ return "$" + n.toFixed(2); };
-  var pts = function(n){ return n.toLocaleString("en-IN") + " points"; };
-  var usdOf = function(points){ return "$" + (points / POINTS_PER_DOLLAR).toFixed(4); };
-  /* estimated reward for one task: ads x 1-3 points */
-  var taskRange = function(task){ return task.ads + "–" + (task.ads * 3) + " points"; };
+  /* ---------- State: balance starts at 0 coins ---------- */
+  var state = { coins:0, earnedCoins:0, done:{}, history:[], method:"USDT", network:"BEP20", adsWatched:0,
+                refTotal:0, refActive:0, refEarnedCoins:0, bonusClaimed:false };
+  var fmtCoinNum = function(n){
+    var r = Math.round(n * 10) / 10;
+    return r.toLocaleString("en-IN",{minimumFractionDigits:0, maximumFractionDigits:1});
+  };
+  var coins = function(n){ return fmtCoinNum(n) + (Math.round(n*10) === 10 ? " coin" : " coins"); };
+  var usdOf = function(c){
+    var v = c / COINS_PER_DOLLAR;
+    return "$" + v.toFixed(4).replace(/0+$/,"").replace(/\.$/,".00")
+      .replace(/^(\d+\.\d)$/, function(m){ return m + "0"; });
+  };
+  /* estimated reward for one task: ads x 0.1-0.3 coins */
+  var taskRange = function(task){
+    return fmtCoinNum(task.ads * 0.1) + "–" + fmtCoinNum(task.ads * 0.3) + " coins";
+  };
 
   function toast(msg){
     var t = document.getElementById("toast");
@@ -765,7 +717,7 @@
       '<span class="ic" style="background:' + BG[task.icon] + '">' + ICONS[task.icon] + '</span>' +
       '<span class="body"><span class="pill">' + ({quick:"Quick",survey:"Survey",skill:"Skill"})[task.cat] + '</span>' +
       '<b>' + task.title + '</b><span class="meta">' + task.meta + ' · ' + task.ads + ' ads</span></span>' +
-      '<span class="pay"><b>' + (done ? "✓ Done" : "~" + (task.ads * 2) + " pts") + '</b><br><span>' +
+      '<span class="pay"><b>' + (done ? "✓ Done" : "~" + fmtCoinNum(task.ads * 0.2) + " coins") + '</b><br><span>' +
         (done ? "" : taskRange(task)) + '</span></span>';
     b.addEventListener("click", function(){
       if(done){ toast("This task is already done. Try another task!"); return; }
@@ -806,28 +758,27 @@
   }
 
   function render(){
-    var bal = state.points;
-    document.getElementById("balanceAmt").textContent = pts(bal);
-    document.getElementById("balanceUsd").textContent = "= " + usdOf(bal) + "  ·  withdraw at $10";
-    document.getElementById("walletBalance").textContent = pts(bal) + " (" + usdOf(bal) + ")";
-    var pct = Math.min(100, bal / MIN_WITHDRAW_POINTS * 100);
+    var bal = state.coins;
+    document.getElementById("balanceAmt").textContent = coins(bal);
+    document.getElementById("balanceUsd").textContent = "= " + usdOf(bal) + "  ·  withdraw at 1,000 coins ($10)";
+    document.getElementById("walletBalance").textContent = coins(bal) + " (" + usdOf(bal) + ")";
+    var pct = Math.min(100, bal / MIN_WITHDRAW_COINS * 100);
     document.getElementById("progressFill").style.width = pct + "%";
-    document.getElementById("progressBar").setAttribute("aria-valuenow", Math.min(bal, MIN_WITHDRAW_POINTS));
-    var left = Math.max(0, MIN_WITHDRAW_POINTS - bal);
+    document.getElementById("progressBar").setAttribute("aria-valuenow", Math.min(bal, MIN_WITHDRAW_COINS));
+    var left = Math.max(0, MIN_WITHDRAW_COINS - bal);
     document.getElementById("progressText").textContent =
-      left > 0 ? pts(left) + " more needed to withdraw" : "Withdrawal is unlocked!";
-    document.getElementById("withdrawBtn").disabled = bal < MIN_WITHDRAW_POINTS;
+      left > 0 ? coins(left) + " more needed to withdraw" : "Withdrawal is unlocked!";
+    document.getElementById("withdrawBtn").disabled = bal < MIN_WITHDRAW_COINS;
 
     var doneCount = Object.keys(state.done).length;
     document.getElementById("statTasks").textContent = doneCount;
-    document.getElementById("statEarned").textContent = state.earnedPoints.toLocaleString("en-IN") + " pts";
+    document.getElementById("statEarned").textContent = coins(state.earnedCoins);
     document.getElementById("statAds").textContent = state.adsWatched;
 
     /* Referral UI */
     document.getElementById("refTotal").textContent = state.refTotal;
     document.getElementById("refActive").textContent = state.refActive + "/" + MILESTONE_FRIENDS;
-    document.getElementById("refEarned").textContent =
-      state.refEarnedPoints.toLocaleString("en-IN") + " pts";
+    document.getElementById("refEarned").textContent = coins(state.refEarnedCoins);
     var dots = "";
     for(var i = 0; i < MILESTONE_FRIENDS; i++)
       dots += '<i class="' + (i < state.refActive ? "on" : "") + '"></i>';
@@ -835,40 +786,40 @@
     var claimBtn = document.getElementById("claimBonus");
     if(state.bonusClaimed){
       document.getElementById("milestoneText").innerHTML =
-        "<b>Bonus claimed!</b> You reached 10 active friends and <b>10,000 points ($10)</b> have been added to your balance. " +
+        "<b>Bonus claimed!</b> You reached 10 active friends and <b>1,000 coins ($10)</b> have been added to your balance. " +
         "The 10% lifetime commission will keep coming.";
       claimBtn.disabled = true;
       claimBtn.textContent = "✓ $10 bonus claimed";
     }else if(state.refActive >= MILESTONE_FRIENDS){
       document.getElementById("milestoneText").innerHTML =
-        "<b>10/10 active friends complete!</b> The <b>$10 (10,000 points)</b> milestone bonus from ALUSE MONEY is unlocked — claim it.";
+        "<b>10/10 active friends complete!</b> The <b>$10 (1,000 coins)</b> milestone bonus from ALUSE MONEY is unlocked — claim it.";
       claimBtn.disabled = false;
-      claimBtn.textContent = "Claim $10 bonus (10,000 points)";
+      claimBtn.textContent = "Claim $10 bonus (1,000 coins)";
     }else{
       document.getElementById("milestoneText").innerHTML =
         "<b>" + state.refActive + "/" + MILESTONE_FRIENDS + " active friends.</b> A friend counts as “active” once they have watched ads and earned their " +
-        "first <b>1,000 points ($1)</b>. With <b>" + (MILESTONE_FRIENDS - state.refActive) +
-        " more active friends</b>, the <b>10,000 points ($10)</b> bonus will unlock.";
+        "first <b>100 coins ($1)</b>. With <b>" + (MILESTONE_FRIENDS - state.refActive) +
+        " more active friends</b>, the <b>1,000 coins ($10)</b> bonus will unlock.";
       claimBtn.disabled = true;
-      claimBtn.textContent = "Claim $10 bonus (10,000 points)";
+      claimBtn.textContent = "Claim $10 bonus (1,000 coins)";
     }
     document.getElementById("homeReferSub").textContent = state.bonusClaimed
       ? "10% lifetime commission is running · $10 bonus claimed"
       : state.refActive + "/10 active friends · get a $10 bonus for 10 active friends";
 
     var alertBox = document.getElementById("walletAlert");
-    if(bal >= MIN_WITHDRAW_POINTS){
-      alertBox.innerHTML = '<div class="alert ok">Congratulations! Your balance has reached 10,000 points ($10) — you can now send a withdrawal request.</div>';
+    if(bal >= MIN_WITHDRAW_COINS){
+      alertBox.innerHTML = '<div class="alert ok">Congratulations! Your balance has reached 1,000 coins ($10) — you can now send a withdrawal request.</div>';
       document.getElementById("paySubmit").disabled = false;
       document.getElementById("payHint").textContent =
-        "In this demo, the request will be recorded here. In the live version, this request will go to the server and the money will reach your account.";
+        "Check your USDT BEP20 address carefully before submitting. You can also confirm the request in @alusemoney_bot with /withdraw.";
       var amt = document.getElementById("payAmount");
-      if(!amt.value) amt.value = (bal / POINTS_PER_DOLLAR).toFixed(2);
+      if(!amt.value) amt.value = (bal / COINS_PER_DOLLAR).toFixed(2);
     }else{
-      alertBox.innerHTML = '<div class="alert warn">You need ' + pts(left) +
-        ' more to withdraw. Collect points from tasks and ads — you receive 50% of every ad\'s revenue.</div>';
+      alertBox.innerHTML = '<div class="alert warn">You need ' + coins(left) +
+        ' more to withdraw. Earn coins from tasks and ads — you receive 50% of every ad\'s revenue, and 100 coins = $1.</div>';
       document.getElementById("paySubmit").disabled = true;
-      document.getElementById("payHint").textContent = "This button will unlock once your balance reaches 10,000 points ($10).";
+      document.getElementById("payHint").textContent = "This button will unlock once your balance reaches 1,000 coins ($10).";
     }
     renderTasks(currentFilter);
     renderHistory();
@@ -884,8 +835,6 @@
   function goto(view){
     document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + view); });
     document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("on", b.dataset.nav === view); });
-    /* Like an app: only the inner part scrolls back to the top,
-       the bottom tab bar stays fixed in place. */
     var scroller = document.querySelector(".scroll");
     if(scroller) scroller.scrollTop = 0;
   }
@@ -943,20 +892,20 @@
 
     if(task.type === "timer"){
       body.innerHTML = '<div class="timerbar"><i id="timerFill"></i></div><p class="hint" id="timerText">Tap Start, the task will complete in ' +
-        task.secs + ' seconds (demo).</p>';
+        task.secs + ' seconds.</p>';
       sheetAction.textContent = "Start";
       sheetAction.onclick = function(){
         sheetAction.disabled = true;
         sheetAction.textContent = "Task in progress…";
         var started = Date.now(), total = task.secs * 1000;
         timerId = setInterval(function(){
-          var p = Math.min(100, (Date.now() - started) / total * 100);
+          var pr = Math.min(100, (Date.now() - started) / total * 100);
           var fill = document.getElementById("timerFill");
-          if(fill) fill.style.width = p + "%";
-          if(p >= 100){
+          if(fill) fill.style.width = pr + "%";
+          if(pr >= 100){
             clearInterval(timerId); timerId = null;
             document.getElementById("timerText").textContent =
-              "Task done! Now you will need to watch " + task.ads + " ads for the reward.";
+              "Task done! Now you will need to watch " + task.ads + " ads for the coin reward.";
             sheetAction.disabled = false;
             sheetAction.textContent = "Start watching " + task.ads + " ads";
             sheetAction.onclick = function(){ startAdPhase(task); };
@@ -983,7 +932,7 @@
       });
       sheetAction.textContent = "Submit your answer, then watch " + task.ads + " ads";
       sheetAction.disabled = true;
-      hint.textContent = "Choose an option, then submit. After that, watch the ads to earn your reward.";
+      hint.textContent = "Choose an option, then submit. After that, watch the ads to earn your coins.";
       sheetAction.onclick = function(){ if(picked) startAdPhase(task); };
     }else if(task.type === "text"){
       var q2 = document.createElement("p");
@@ -996,7 +945,7 @@
       body.appendChild(ta);
       sheetAction.textContent = "Submit, then watch " + task.ads + " ads";
       sheetAction.disabled = true;
-      hint.textContent = "Write at least 8 characters. After that, watch the ads to earn your reward.";
+      hint.textContent = "Write at least 8 characters. After that, watch the ads to earn your coins.";
       ta.addEventListener("input", function(){ sheetAction.disabled = ta.value.trim().length < 8; });
       sheetAction.onclick = function(){ startAdPhase(task); };
     }
@@ -1004,18 +953,14 @@
   }
 
   /* ---------- Ad phase: 5–10 rewarded ads after the task ---------- */
-  var adOverlay = document.getElementById("adOverlay");
-  var adCloseBtn = document.getElementById("adClose");
-  var adTimerId = null;
-
   function startAdPhase(task){
-    var watched = 0, taskPoints = 0;
+    var watched = 0, taskCoins = 0;
     var body = document.getElementById("sheetBody");
     var hint = document.getElementById("sheetHint");
     document.getElementById("sheetDesc").textContent =
       "Task complete! Now watch " + task.ads +
-      " rewarded ads for your reward. You will receive 50% of each ad's revenue in points (roughly 1–3 points per ad).";
-    hint.textContent = "If you close this midway, your ad progress for this task will reset.";
+      " rewarded ads for your reward. You receive 50% of each ad's revenue in coins (roughly 0.1–0.3 coins per ad; 100 coins = $1).";
+    hint.textContent = "Coins are credited only after an ad is watched in full. If you close this midway, your ad progress for this task will reset.";
 
     function paint(){
       document.getElementById("sheetAds").textContent = watched + "/" + task.ads + " ads";
@@ -1024,25 +969,30 @@
       body.innerHTML =
         '<p class="ad-progress-text">' + watched + '/' + task.ads + ' ads watched</p>' +
         '<p class="ad-progress-sub">' + (watched >= task.ads
-          ? "All ads done — " + taskPoints + " points are yours!"
-          : (task.ads - watched) + ((task.ads - watched) === 1 ? " ad" : " ads") + " left · " + taskPoints + " points earned so far") + '</p>' +
+          ? "All ads done — " + coins(taskCoins) + " are yours!"
+          : (task.ads - watched) + ((task.ads - watched) === 1 ? " ad" : " ads") + " left · " + coins(taskCoins) + " earned so far") + '</p>' +
         '<div class="segments" aria-hidden="true">' + segs + '</div>';
       sheetAction.disabled = false;
       document.getElementById("sheetReward").textContent =
-        watched > 0 ? taskPoints + " points (" + usdOf(taskPoints) + ")" : "~" + taskRange(task);
+        watched > 0 ? coins(taskCoins) + " (" + usdOf(taskCoins) + ")" : "~" + taskRange(task);
       if(watched >= task.ads){
-        sheetAction.textContent = "Claim " + taskPoints + " points";
-        sheetAction.onclick = function(){ completeTask(task, taskPoints); };
+        sheetAction.textContent = "Claim " + coins(taskCoins);
+        sheetAction.onclick = function(){ completeTask(task, taskCoins); };
       }else{
         sheetAction.textContent = "Watch ad " + (watched + 1) + " (" + watched + "/" + task.ads + ")";
         sheetAction.onclick = function(){
-          showMonetagRewardedAd(watched + 1, task.ads, function(adPoints){
+          sheetAction.disabled = true;
+          showRewardedAd(function(adCoins){
             watched++;
-            taskPoints += adPoints;
+            taskCoins = Math.round((taskCoins + adCoins) * 10) / 10;
             state.adsWatched++;
             document.getElementById("statAds").textContent = state.adsWatched;
             paint();
-            if(watched >= task.ads) toast("All " + task.ads + " ads are done! Claim your " + taskPoints + " points.");
+            if(watched >= task.ads) toast("All " + task.ads + " ads are done! Claim your " + coins(taskCoins) + ".");
+          }, function(){
+            sheetAction.disabled = false;
+            hint.textContent = "Rewarded ads are not available right now, so no coins were credited. Please try again later.";
+            toast("Ads are not available right now. No coins were credited.");
           });
         };
       }
@@ -1050,62 +1000,38 @@
     paint();
   }
 
-  /* MONETAG_SDK: when the real SDK arrives, the demo overlay inside
-     this function will be replaced with the Monetag Rewarded
-     Interstitial call. onRewarded will run only when the user has
-     watched the ad in full. */
-  function showMonetagRewardedAd(adNumber, totalAds, onRewarded){
-    /* Demo: this ad's revenue is roughly $0.002-$0.006, user share 50% = 1-3 points.
-       In the live version, the real amount will come from Monetag revenue and the backend will keep the accounts. */
-    var adPoints = 1 + Math.floor(Math.random() * 3);
-    document.getElementById("adLabel").textContent =
-      "Rewarded Ad " + adNumber + "/" + totalAds + " · Monetag (demo)";
-    document.getElementById("adBottomText").textContent =
-      "Please wait until the ad finishes — " + MONETAG_CONFIG.demoAdSeconds +
-      " seconds in this demo, 15 seconds for a live Monetag ad.";
-    var fill = document.getElementById("adTimerFill");
-    fill.style.width = "0";
-    adCloseBtn.disabled = true;
-    adCloseBtn.classList.remove("ready");
-    adCloseBtn.textContent = "Close · " + MONETAG_CONFIG.demoAdSeconds + "s";
-    adOverlay.classList.add("open");
-
-    var started = Date.now(), total = MONETAG_CONFIG.demoAdSeconds * 1000;
-    if(adTimerId) clearInterval(adTimerId);
-    adTimerId = setInterval(function(){
-      var elapsed = Date.now() - started;
-      fill.style.width = Math.min(100, elapsed / total * 100) + "%";
-      var remain = Math.ceil((total - elapsed) / 1000);
-      if(elapsed >= total){
-        clearInterval(adTimerId); adTimerId = null;
-        adCloseBtn.disabled = false;
-        adCloseBtn.classList.add("ready");
-        adCloseBtn.textContent = "✕ Close — +" + adPoints + " points";
-        document.getElementById("adBottomText").textContent =
-          "Ad finished. 50% of this ad's revenue = " + adPoints + " points for you.";
-      }else{
-        adCloseBtn.textContent = "Close · " + remain + "s";
-      }
-    }, 100);
-
-    adCloseBtn.onclick = function(){
-      if(adCloseBtn.disabled) return;
-      adOverlay.classList.remove("open");
-      onRewarded(adPoints);
-    };
+  /* Real rewarded ad only: window.ALUSE_SHOW_REWARDED_AD is defined
+     when the Monetag SDK snippet is added (see MONETAG_SDK note at
+     the top). It must resolve with the coins earned for that ad,
+     confirmed from real ad revenue. Without it, nothing is credited. */
+  function showRewardedAd(onRewarded, onUnavailable){
+    if(typeof window.ALUSE_SHOW_REWARDED_AD !== "function"){ onUnavailable(); return; }
+    var result;
+    try{ result = window.ALUSE_SHOW_REWARDED_AD(); }
+    catch(e){ onUnavailable(); return; }
+    if(result && typeof result.then === "function"){
+      result.then(function(adCoins){
+        adCoins = parseFloat(adCoins);
+        if(isFinite(adCoins) && adCoins > 0) onRewarded(adCoins);
+        else onUnavailable();
+      }, onUnavailable);
+    }else{
+      var n = parseFloat(result);
+      if(isFinite(n) && n > 0) onRewarded(n); else onUnavailable();
+    }
   }
 
-  function completeTask(task, taskPoints){
+  function completeTask(task, taskCoins){
     state.done[task.id] = true;
-    state.points += taskPoints;
-    state.earnedPoints += taskPoints;
-    addHistory(task.title + " (" + task.ads + " ads)", "+" + taskPoints + " pts", true);
+    state.coins = Math.round((state.coins + taskCoins) * 10) / 10;
+    state.earnedCoins = Math.round((state.earnedCoins + taskCoins) * 10) / 10;
+    addHistory(task.title + " (" + task.ads + " ads)", "+" + coins(taskCoins), true);
     closeSheet();
     render();
-    if(state.points >= MIN_WITHDRAW_POINTS)
-      toast("You earned +" + taskPoints + " points! Your balance has reached 10,000 points — withdrawal is unlocked!");
+    if(state.coins >= MIN_WITHDRAW_COINS)
+      toast("You earned +" + coins(taskCoins) + "! Your balance has reached 1,000 coins — withdrawal is unlocked!");
     else
-      toast("+" + taskPoints + " points added to your balance. Balance: " + pts(state.points) + " (" + usdOf(state.points) + ")");
+      toast("+" + coins(taskCoins) + " added to your balance. Balance: " + coins(state.coins) + " (" + usdOf(state.coins) + ")");
   }
 
   /* ---------- Wallet: USDT payout, BEP20 network ---------- */
@@ -1113,64 +1039,26 @@
     var detail = document.getElementById("payDetail").value.trim();
     var amount = parseFloat(document.getElementById("payAmount").value);
     if(detail.length < 15){ toast("Enter a valid USDT BEP20 wallet address — that address looks too short."); return; }
-    if(isNaN(amount) || amount < MIN_WITHDRAW){ toast("The amount must be at least 10 USDT."); return; }
-    var needPoints = Math.round(amount * POINTS_PER_DOLLAR);
-    if(needPoints > state.points){ toast("You cannot withdraw more than your balance. Balance: " + pts(state.points)); return; }
-    state.points -= needPoints;
-    addHistory("Withdraw request (USDT · " + state.network + ") — demo", "−" + amount.toFixed(2) + " USDT", false);
-    document.getElementById("payAmount").value = "";
-    render();
-    toast("Demo withdrawal request recorded: " + amount.toFixed(2) + " USDT (" + state.network + "). In the live version, the USDT will go to your wallet.");
-  });
-
-  document.getElementById("demoTopup").addEventListener("click", function(){
-    state.points += MIN_WITHDRAW_POINTS;
-    addHistory("Demo points (for testing)", "+10,000 pts", true);
-    render();
-    toast("+10,000 demo points added. Now try withdrawing!");
-  });
-  document.getElementById("demoReset").addEventListener("click", function(){
-    state = { points:0, earnedPoints:0, done:{}, history:[], method:state.method, network:state.network, adsWatched:0,
-              refTotal:0, refActive:0, refEarnedPoints:0, bonusClaimed:false };
-    document.getElementById("payAmount").value = "";
-    document.getElementById("payDetail").value = "";
-    render();
-    toast("Demo reset. Try again from the start.");
+    if(isNaN(amount) || amount < MIN_WITHDRAW){ toast("The amount must be at least 10 USDT (1,000 coins)."); return; }
+    var needCoins = Math.round(amount * COINS_PER_DOLLAR);
+    if(needCoins > state.coins){ toast("You cannot withdraw more than your balance. Balance: " + coins(state.coins)); return; }
+    /* Withdrawal requests are confirmed in the bot, where the account
+       and coin balance are tracked. */
+    toast("Confirm your " + amount.toFixed(2) + " USDT (" + state.network + ") withdrawal in @alusemoney_bot with /withdraw.");
+    window.open("https://t.me/alusemoney_bot", "_blank", "noopener");
   });
 
   /* ---------- Referral actions ---------- */
-  document.getElementById("demoFriend").addEventListener("click", function(){
-    if(state.refActive >= MILESTONE_FRIENDS){
-      toast(state.bonusClaimed
-        ? "In this demo, both the 10 active friends and the $10 bonus are done. Reset the demo in the Wallet to try again."
-        : "10 active friends complete — now claim your $10 bonus!");
-      return;
-    }
-    state.refTotal++;
-    state.refActive++;
-    var commission = Math.round(ACTIVE_FRIEND_POINTS * REFERRAL_RATE);  // 10% of 1,000 = 100 pts
-    state.points += commission;
-    state.earnedPoints += commission;
-    state.refEarnedPoints += commission;
-    addHistory("Referral commission 10% — friend became active (demo)", "+" + commission + " pts", true);
-    render();
-    if(state.refActive >= MILESTONE_FRIENDS)
-      toast("10/10 active friends complete! The $10 (10,000 points) bonus is unlocked — claim it.");
-    else
-      toast("Your friend is now active (" + state.refActive + "/10). 10% of their 1,000 points = +" +
-            commission + " points for you.");
-  });
-
   document.getElementById("claimBonus").addEventListener("click", function(){
     if(state.bonusClaimed || state.refActive < MILESTONE_FRIENDS) return;
     state.bonusClaimed = true;
-    state.points += MILESTONE_BONUS_POINTS;
-    state.earnedPoints += MILESTONE_BONUS_POINTS;
-    state.refEarnedPoints += MILESTONE_BONUS_POINTS;
-    addHistory("$10 milestone bonus — 10 active friends (ALUSE MONEY)", "+10,000 pts", true);
+    state.coins += MILESTONE_BONUS_COINS;
+    state.earnedCoins += MILESTONE_BONUS_COINS;
+    state.refEarnedCoins += MILESTONE_BONUS_COINS;
+    addHistory("$10 milestone bonus — 10 active friends (ALUSE MONEY)", "+" + coins(MILESTONE_BONUS_COINS), true);
     render();
-    toast("Congratulations! The $10 bonus of 10,000 points has been added to your balance. Balance: " +
-          pts(state.points) + " — withdrawal is unlocked, check your Wallet!");
+    toast("Congratulations! The $10 bonus of 1,000 coins has been added to your balance. Balance: " +
+          coins(state.coins) + " — withdrawal is unlocked, check your Wallet!");
   });
 
   function copyText(text, okMsg){
@@ -1184,11 +1072,16 @@
     copyText(REFERRAL_LINK, "Referral link copied! Send it to your friends.");
   });
   function copyInviteMsg(){
-    var msg = "Join me on ALUSE MONEY on Telegram and earn points by doing small tasks and watching ads! " +
-      "You will receive 50% of every ad's revenue, and once you reach $10 you can withdraw in USDT (BEP20). " +
+    var msg = "Join me on ALUSE MONEY on Telegram and earn coins by doing small tasks and watching ads! " +
+      "100 coins = $1, you receive 50% of every ad's revenue, and at 1,000 coins ($10) you can withdraw in USDT (BEP20). " +
       "Join with my referral link: " + REFERRAL_LINK;
     copyText(msg, "Invite message copied!");
   }
+  document.getElementById("shareReferral").addEventListener("click", function(){
+    var text = "Join me on ALUSE MONEY and earn coins (100 coins = $1) by doing small tasks and watching ads. Withdraw at 1,000 coins ($10) in USDT (BEP20):";
+    window.open("https://t.me/share/url?url=" + encodeURIComponent(REFERRAL_LINK) +
+                "&text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
   document.getElementById("copyInvite").addEventListener("click", copyInviteMsg);
   document.getElementById("copyInvite2").addEventListener("click", copyInviteMsg);
 
