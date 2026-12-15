@@ -83,8 +83,9 @@
   @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
   @media (prefers-reduced-motion: reduce){ .view.active{animation:none} html{scroll-behavior:auto} }
 
-  .greet{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin:8px 2px 14px}
-  .greet small{color:var(--ink); font-weight:800; font-size:18px; white-space:nowrap; font-family:"Sora",sans-serif}
+  .greet{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin:8px 2px 14px}
+  .greet small{color:var(--ink); font-weight:800; font-size:15px; white-space:nowrap; font-family:"Sora",sans-serif}
+  .greet-tagline{color:var(--muted); font-size:12.5px; font-weight:600; line-height:1.45; margin:3px 0 0; max-width:245px}
   .greet h2{font-size:21px; margin-top:2px}
   .clock{text-align:right}
   .clock .time{font-family:"Sora",sans-serif; font-weight:800; font-size:20px; color:var(--blue-d); font-variant-numeric:tabular-nums}
@@ -168,8 +169,7 @@
   .avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,var(--blue),#37c3a5);
     color:#fff; display:grid; place-items:center; font-family:"Sora",sans-serif; font-weight:800; font-size:22px; flex:0 0 auto; overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
-  .greet-left{display:flex; align-items:center; gap:11px; min-width:0}
-  .home-avatar{width:46px;height:46px;font-size:18px}
+  .greet-left{min-width:0}
   .streak{text-align:right; flex:0 0 auto}
   .streak .fire{display:inline-block; font-size:21px; line-height:1; transform-origin:50% 85%;
     animation:flame 1.1s ease-in-out infinite alternate}
@@ -322,8 +322,8 @@
       <section class="view active" id="view-home">
         <div class="greet">
           <div class="greet-left">
-            <div class="avatar home-avatar" id="homeAvatar">G</div>
             <small id="greetLine">Hello</small>
+            <p class="greet-tagline">Maintain your streak and complete more tasks to earn more.</p>
           </div>
           <div class="streak" aria-label="Daily streak">
             <span class="fire" aria-hidden="true">🔥</span>
@@ -344,7 +344,7 @@
 
         <div class="stats">
           <div class="stat"><b id="statTasks">0</b><span>Tasks done</span></div>
-          <button type="button" class="stat" data-goto="referral" aria-label="Friends referred — open referral page"><b id="statReferrals">—</b><span>Friends referred</span></button>
+          <button type="button" class="stat" data-goto="referral" aria-label="Friends referred — open referral page"><b id="statReferrals">0</b><span>Friends referred</span></button>
           <div class="stat"><b id="statAds">0</b><span>Ads watched</span></div>
         </div>
 
@@ -398,9 +398,9 @@
         </div>
 
         <div class="stats">
-          <div class="stat"><b id="refTotal">—</b><span>Referred friends</span></div>
-          <div class="stat"><b id="refActive">—/10</b><span>Active friends</span></div>
-          <div class="stat"><b id="refEarned">—</b><span>Referral earnings</span></div>
+          <div class="stat"><b id="refTotal">0</b><span>Referred friends</span></div>
+          <div class="stat"><b id="refActive">0/10</b><span>Active friends</span></div>
+          <div class="stat"><b id="refEarned">0 coins</b><span>Referral earnings</span></div>
         </div>
 
         <div class="card">
@@ -589,7 +589,8 @@
   var displayName = tgUser ? (tgUser.first_name + (tgUser.last_name ? " " + tgUser.last_name : "")) : "Guest User";
   document.getElementById("profileName").textContent = displayName;
   /* Each user sees their OWN Telegram profile photo, left of their
-     name (Home + Profile). Fallback: initials circle. */
+     name in Profile. Fallback: initials circle. Home shows no photo
+     (Adil, 2026-12-16) — just the greeting and tagline. */
   function setAvatar(el){
     if(!el) return;
     var initial = displayName.charAt(0).toUpperCase();
@@ -604,7 +605,6 @@
     }
   }
   setAvatar(document.getElementById("avatar"));
-  setAvatar(document.getElementById("homeAvatar"));
   if(tgUser){
     document.getElementById("profileSub").textContent = "UID: " + tgUser.id;
   }
@@ -737,6 +737,80 @@
       dots += '<i class="' + (alive && i < Math.min(streak.count,7) ? "on" : "") + '"></i>';
     document.getElementById("streakDots").innerHTML = dots;
   }
+  /* ---------- Synced stats from the bot ----------
+     This static page cannot read the bot database, so the bot puts
+     the user's OWN stats (referrals, active friends, commission,
+     balance, streak) in the Open ALUSE MONEY button URL whenever it
+     sends a success / claim / balance / referral message. The app
+     saves them in localStorage and displays them; opening the app
+     from the bot refreshes them, and the direct myapp link shows
+     the last saved values (0 before the first sync). A timestamp
+     guard stops an old button from overwriting newer stats, and
+     params are accepted only when uid matches the Telegram user. */
+  var syncedKey = "aluse_synced_stats_" + (tgUser ? tgUser.id : "guest");
+  var syncedStats = {refs:0, active:0, commission:0, balance:null,
+                     streak:0, streakDate:null, bonus:false, ts:0};
+  try{
+    var savedSynced = JSON.parse(localStorage.getItem(syncedKey) || "null");
+    if(savedSynced && typeof savedSynced === "object"){
+      ["refs","active","commission","streak","ts"].forEach(function(k){
+        var v = parseFloat(savedSynced[k]);
+        if(isFinite(v) && v >= 0) syncedStats[k] = v;
+      });
+      var savedBal = parseFloat(savedSynced.balance);
+      if(isFinite(savedBal) && savedBal >= 0) syncedStats.balance = savedBal;
+      if(typeof savedSynced.streakDate === "string") syncedStats.streakDate = savedSynced.streakDate;
+      syncedStats.bonus = !!savedSynced.bonus;
+    }
+  }catch(e){}
+  function saveSyncedStats(){
+    try{ localStorage.setItem(syncedKey, JSON.stringify(syncedStats)); }catch(e){}
+  }
+  try{
+    var syncQs = new URLSearchParams(window.location.search);
+    var syncUid = syncQs.get("uid");
+    var syncTs = parseInt(syncQs.get("ts"), 10) || 0;
+    if(tgUser && syncUid && String(tgUser.id) === syncUid &&
+       syncQs.has("refs") && syncTs >= syncedStats.ts){
+      var numParam = function(name){
+        var v = parseFloat(syncQs.get(name));
+        return (isFinite(v) && v >= 0) ? v : null;
+      };
+      var pRefs = numParam("refs"), pActive = numParam("active"),
+          pComm = numParam("comm"), pBal = numParam("bal"),
+          pStreak = numParam("streak");
+      if(pRefs !== null) syncedStats.refs = Math.floor(pRefs);
+      if(pActive !== null) syncedStats.active = Math.floor(pActive);
+      if(pComm !== null) syncedStats.commission = pComm;
+      if(pBal !== null){
+        syncedStats.balance = pBal;
+        /* Bot balance is authoritative (includes referral commission
+           and milestone bonus); pending unclaimed ads add on top. */
+        claimedCoins = pBal;
+        saveClaimedCoins();
+      }
+      if(pStreak !== null){
+        syncedStats.streak = Math.floor(pStreak);
+        var pSdate = syncQs.get("sdate");
+        if(pSdate && /^\d{4}-\d{2}-\d{2}$/.test(pSdate)){
+          syncedStats.streakDate = pSdate;
+          if(!streak.last || pSdate > streak.last ||
+             (pSdate === streak.last && syncedStats.streak > streak.count)){
+            streak = {count: syncedStats.streak, last: pSdate};
+            saveStreak();
+          }
+        }
+      }
+      if(syncQs.has("bonus")) syncedStats.bonus = syncQs.get("bonus") === "1";
+      syncedStats.ts = syncTs;
+      saveSyncedStats();
+    }
+  }catch(e){}
+  state.refTotal = syncedStats.refs;
+  state.refActive = syncedStats.active;
+  state.refEarnedCoins = syncedStats.commission;
+  state.bonusClaimed = syncedStats.bonus;
+
   function markStreakActive(){
     var next = computeStreak(streak.count, streak.last, localDateStr());
     streak = {count: next.count, last: next.last};
@@ -766,7 +840,7 @@
     /* Batch handed to the bot; start a fresh batch for future ads.
        If the bot asks you to join the channel first, tap the same
        claim link in the bot chat again after joining. */
-    claimedCoins = Math.round((claimedCoins + pendingClaim.ads * AD_REWARD_COINS) * 10) / 10;
+    claimedCoins = Math.round((claimedCoins + pendingClaim.ads * AD_REWARD_COINS) * 100) / 100;
     saveClaimedCoins();
     pendingClaim = { ads:0, code:null };
     savePendingClaim();
@@ -774,13 +848,13 @@
   }
   var WITHDRAW_LOCKED_MSG = "🔒 Withdraw is locked. You need 1,000 Coins ($10) to withdraw. Please refer your friends to unlock faster.";
   function localTotalCoins(){
-    return Math.round((claimedCoins + pendingClaim.ads * AD_REWARD_COINS) * 10) / 10;
+    return Math.round((claimedCoins + pendingClaim.ads * AD_REWARD_COINS) * 100) / 100;
   }
   var fmtCoinNum = function(n){
-    var r = Math.round(n * 10) / 10;
-    return r.toLocaleString("en-IN",{minimumFractionDigits:0, maximumFractionDigits:1});
+    var r = Math.round(n * 100) / 100;
+    return r.toLocaleString("en-IN",{minimumFractionDigits:0, maximumFractionDigits:2});
   };
-  var coins = function(n){ return fmtCoinNum(n) + (Math.round(n*10) === 10 ? " coin" : " coins"); };
+  var coins = function(n){ return fmtCoinNum(n) + (Math.round(n*100) === 100 ? " coin" : " coins"); };
   var usdOf = function(c){
     var v = c / COINS_PER_DOLLAR;
     return "$" + v.toFixed(4).replace(/0+$/,"").replace(/\.$/,".00")
@@ -847,10 +921,10 @@
 
   function render(){
     renderStreak();
-    /* Real balance lives in the bot database; this page cannot read
-       it, so never invent a number here. */
-    var pendingCoins = Math.round(pendingClaim.ads * AD_REWARD_COINS * 10) / 10;
-    var totalCoins = Math.round((claimedCoins + pendingCoins) * 10) / 10;
+    /* Balance = last bot-synced balance (or locally claimed coins)
+       + pending unclaimed ad coins. */
+    var pendingCoins = Math.round(pendingClaim.ads * AD_REWARD_COINS * 100) / 100;
+    var totalCoins = Math.round((claimedCoins + pendingCoins) * 100) / 100;
     document.getElementById("balanceAmt").textContent = coins(totalCoins);
     document.getElementById("walletBalance").textContent = "";
     var pct = Math.min(100, totalCoins / MIN_WITHDRAW_COINS * 100);
@@ -867,17 +941,15 @@
     var doneCount = Object.keys(state.done).length;
     document.getElementById("statTasks").textContent = doneCount;
     document.getElementById("statAds").textContent = state.adsWatched;
-    /* Friends referred: real count lives in the bot database, not on
-       this static page — show "—", never an invented number. Tapping
-       the box opens the Refer tab. */
-    document.getElementById("statReferrals").textContent = "—";
+    /* Friends referred: real count synced from the bot database via
+       the Open button URL (see syncedStats); 0 before first sync.
+       Tapping the box opens the Refer tab. */
+    document.getElementById("statReferrals").textContent = syncedStats.refs;
 
-    /* Referral UI: live counts live in the bot database, not on this
-       static page, so never show invented zeros here. The bot's
-       /referral command shows the real numbers. */
-    document.getElementById("refTotal").textContent = "—";
-    document.getElementById("refActive").textContent = "—/" + MILESTONE_FRIENDS;
-    document.getElementById("refEarned").textContent = "—";
+    document.getElementById("refTotal").textContent = syncedStats.refs;
+    document.getElementById("refActive").textContent =
+      syncedStats.active + "/" + MILESTONE_FRIENDS;
+    document.getElementById("refEarned").textContent = coins(syncedStats.commission);
     var dots = "";
     for(var i = 0; i < MILESTONE_FRIENDS; i++)
       dots += '<i class="' + (i < state.refActive ? "on" : "") + '"></i>';
@@ -891,12 +963,13 @@
       claimBtn.textContent = "✓ $10 bonus claimed";
     }else if(state.refActive >= MILESTONE_FRIENDS){
       document.getElementById("milestoneText").innerHTML =
-        "<b>10/10 active friends complete!</b> The <b>$10 (1,000 coins)</b> milestone bonus from ALUSE MONEY is unlocked — claim it.";
-      claimBtn.disabled = false;
-      claimBtn.textContent = "Claim $10 bonus (1,000 coins)";
+        "<b>10/10 active friends complete!</b> The <b>$10 (1,000 coins)</b> milestone bonus is credited automatically by the bot.";
+      claimBtn.disabled = true;
+      claimBtn.textContent = "Bonus credits automatically at 10 active friends";
     }else{
       document.getElementById("milestoneText").innerHTML =
-        "A friend counts as “active” once they have watched ads and earned their " +
+        "<b>" + Math.min(syncedStats.active, MILESTONE_FRIENDS) + "/" + MILESTONE_FRIENDS +
+        " active friends.</b> A friend counts as “active” once they have watched ads and earned their " +
         "first <b>100 coins ($1)</b>. When <b>10 friends</b> are active, the " +
         "<b>1,000 coins ($10)</b> bonus is credited automatically.";
       claimBtn.disabled = true;
