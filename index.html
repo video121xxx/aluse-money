@@ -114,8 +114,7 @@
   .progress i{display:block; height:100%; width:0; background:#fff; border-radius:99px; transition:width .5s ease}
   .balance .row{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:11px; position:relative; z-index:1}
   .balance .row span{font-size:13px; font-weight:600; opacity:.95}
-  .withdraw-btn{background:#fff; color:#1273a5; border:0; font-weight:800; border-radius:12px; padding:0 18px; font-size:14px}
-  .withdraw-btn:disabled{opacity:.55; cursor:not-allowed}
+  .earning-btn{background:#fff; color:#1273a5; border:0; font-weight:800; border-radius:12px; padding:0 18px; font-size:14px; white-space:nowrap}
 
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0}
   .stat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px 12px; text-align:center}
@@ -345,8 +344,8 @@
           <div class="amt" id="balanceAmt">0 coins</div>
           <div class="progress" role="progressbar" aria-label="Progress to withdrawal" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
           <div class="row">
-            <span id="progressText">Withdraw from 1,000 coins ($10)</span>
-            <button class="withdraw-btn" id="withdrawBtn">Withdraw</button>
+            <span id="progressText">0 / 1,000 coins</span>
+            <button class="earning-btn" id="startEarningBtn">▶ Start Earning</button>
           </div>
         </div>
 
@@ -943,10 +942,8 @@
     document.getElementById("progressFill").style.width = pct + "%";
     document.getElementById("progressBar").setAttribute("aria-valuenow", Math.min(totalCoins, MIN_WITHDRAW_COINS));
     document.getElementById("progressText").textContent = totalCoins >= MIN_WITHDRAW_COINS
-      ? "🎉 You can withdraw now!"
-      : fmtCoinNum(totalCoins) + " / 1,000 coins to withdraw";
-    var wBtn = document.getElementById("withdrawBtn");
-    wBtn.textContent = totalCoins >= MIN_WITHDRAW_COINS ? "Withdraw" : "🔒 Withdraw";
+      ? "🎉 1,000 coins reached!"
+      : fmtCoinNum(totalCoins) + " / 1,000 coins";
     document.getElementById("paySubmit").textContent = totalCoins >= MIN_WITHDRAW_COINS
       ? "Request withdrawal" : "🔒 Withdraw locked";
 
@@ -1016,11 +1013,13 @@
   document.querySelectorAll("[data-goto]").forEach(function(b){
     b.addEventListener("click", function(){ goto(b.dataset.goto); });
   });
+  /* Card body tap opens Wallet; the Start Earning button on the card
+     goes straight to Tasks so users complete tasks and watch ads.
+     Withdrawal itself stays in the Wallet tab. */
   document.getElementById("balanceCard").addEventListener("click", function(){ goto("wallet"); });
-  document.getElementById("withdrawBtn").addEventListener("click", function(e){
+  document.getElementById("startEarningBtn").addEventListener("click", function(e){
     e.stopPropagation();
-    if(localTotalCoins() >= MIN_WITHDRAW_COINS){ goto("wallet"); }
-    else toast(WITHDRAW_LOCKED_MSG);
+    goto("tasks");
   });
 
   /* Channel membership is checked by the BOT in the Telegram chat,
