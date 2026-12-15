@@ -84,19 +84,29 @@
   @media (prefers-reduced-motion: reduce){ .view.active{animation:none} html{scroll-behavior:auto} }
 
   .greet{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin:8px 2px 14px}
-  .greet small{color:var(--ink); font-weight:800; font-size:15px; white-space:nowrap; font-family:"Sora",sans-serif}
+  .greet-name{color:var(--ink); font-weight:800; font-size:17px; line-height:1.25; font-family:"Sora",sans-serif;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:250px}
+  .greet small{display:block; color:var(--muted); font-weight:700; font-size:13.5px; white-space:nowrap; margin-top:1px}
   .greet-tagline{color:var(--muted); font-size:12.5px; font-weight:600; line-height:1.45; margin:3px 0 0; max-width:245px}
   .greet h2{font-size:21px; margin-top:2px}
   .clock{text-align:right}
   .clock .time{font-family:"Sora",sans-serif; font-weight:800; font-size:20px; color:var(--blue-d); font-variant-numeric:tabular-nums}
   .clock small{display:block; color:var(--muted); font-size:12px; font-weight:600}
 
-  .balance{background:linear-gradient(140deg,#1b8fc4,#229ed9 55%,#37c3a5); color:#fff; border-radius:20px;
+  .balance{background:linear-gradient(140deg,#1b8fc4,#229ed9 40%,#2aa7c9 65%,#37c3a5);
+    background-size:220% 220%; animation:balanceGlow 14s ease-in-out infinite alternate;
+    color:#fff; border-radius:20px;
     padding:18px 20px; position:relative; overflow:hidden; cursor:pointer;
     margin:2px 14px 4px; aspect-ratio:1.586; display:flex; flex-direction:column;
     justify-content:center; text-align:center; box-shadow:0 14px 30px rgba(18,115,165,.28)}
+  @keyframes balanceGlow{from{background-position:0% 40%} to{background-position:100% 60%}}
   .balance::after{content:""; position:absolute; width:190px;height:190px;border-radius:50%;
-    background:rgba(255,255,255,.13); right:-70px; top:-90px}
+    background:rgba(255,255,255,.10); right:-70px; top:-90px;
+    animation:balanceSheen 16s ease-in-out infinite alternate}
+  @keyframes balanceSheen{from{transform:translate(0,0)} to{transform:translate(-26px,18px)}}
+  @media (prefers-reduced-motion: reduce){
+    .balance,.balance::after{animation:none}
+  }
   .balance small{opacity:.85; font-weight:600; font-size:13px}
   .balance .amt{font-family:"Sora",sans-serif; font-size:34px; font-weight:800; letter-spacing:-.02em; margin:4px 0 2px; font-variant-numeric:tabular-nums; position:relative; z-index:1}
   .balance .sub{font-size:12.5px; font-weight:600; opacity:.92; margin:0 0 12px; position:relative; z-index:1}
@@ -171,10 +181,7 @@
   .avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
   .greet-left{min-width:0}
   .streak{text-align:right; flex:0 0 auto}
-  .streak .fire{display:inline-block; font-size:21px; line-height:1; transform-origin:50% 85%;
-    animation:flame 1.1s ease-in-out infinite alternate}
-  @keyframes flame{from{transform:scale(1) rotate(-2deg)} to{transform:scale(1.16) rotate(2.5deg)}}
-  @media (prefers-reduced-motion: reduce){ .streak .fire{animation:none} }
+  .streak .fire{display:inline-block; font-size:15px; line-height:1; vertical-align:1px}
   .streak .day{font-family:"Sora",sans-serif; font-weight:800; font-size:19px; color:#e85d04; font-variant-numeric:tabular-nums}
   .streak-dots{display:flex; gap:3px; justify-content:flex-end; margin-top:5px}
   .streak-dots i{width:7px;height:7px;border-radius:50%;background:var(--chip)}
@@ -322,6 +329,7 @@
       <section class="view active" id="view-home">
         <div class="greet">
           <div class="greet-left">
+            <div class="greet-name" id="homeName"></div>
             <small id="greetLine">Hello</small>
             <p class="greet-tagline">Maintain your streak and complete more tasks to earn more.</p>
           </div>
@@ -588,6 +596,10 @@
 
   var displayName = tgUser ? (tgUser.first_name + (tgUser.last_name ? " " + tgUser.last_name : "")) : "Guest User";
   document.getElementById("profileName").textContent = displayName;
+  /* Home: user name above the greeting, no profile photo on Home. */
+  var homeNameEl = document.getElementById("homeName");
+  if(tgUser) homeNameEl.textContent = displayName;
+  else homeNameEl.style.display = "none";
   /* Each user sees their OWN Telegram profile photo, left of their
      name in Profile. Fallback: initials circle. Home shows no photo
      (Adil, 2026-12-16) — just the greeting and tagline. */
