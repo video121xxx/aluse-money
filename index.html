@@ -269,7 +269,7 @@
     <h1>Small tasks,<br><span class="hl">real earnings</span> —<br>inside Telegram.</h1>
     <p class="lead">Do a small task in your free time, watch <b>5–10 rewarded ads</b> to complete it, and earn
       <b>coins</b> — <b>100 coins = $1</b>. You earn coins for every ad you watch in full, and once your
-      balance reaches <b>1,000 coins ($10)</b> you can withdraw in <b>USDT (BEP20)</b>. Referrals earn an extra
+      balance reaches <b>1,000 coins ($10)</b> you can withdraw to <b>Trust Wallet only (USDT, BEP20)</b>. Referrals earn an extra
       <b>10% lifetime commission</b> on a friend's coin earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><div><b>Join the channel, open the bot</b>
@@ -284,10 +284,10 @@
         When <b>10 friends become active</b> (each first earns <b>100 coins / $1</b>), you receive a
         <b>1,000 coins ($10)</b> milestone bonus. The bonus is for becoming active, not for just joining.</p></div></div>
       <div class="step"><div class="n">5</div><div><b>Withdraw at 1,000 coins</b>
-        <p>At <b>1,000 coins ($10)</b>, withdrawal unlocks and payment goes to your <b>USDT wallet on the BEP20
+        <p>At <b>1,000 coins ($10)</b>, withdrawal unlocks and payment goes to your <b>Trust Wallet only — USDT on the BEP20
         (BNB Smart Chain)</b> network.</p></div></div>
     </div>
-    <p class="note"><b>Coin rate:</b> 100 coins = $1 · minimum withdrawal 1,000 coins = $10 USDT (BEP20).</p>
+    <p class="note"><b>Coin rate:</b> 100 coins = $1 · minimum withdrawal 1,000 coins = $10, paid to Trust Wallet only (USDT, BEP20).</p>
   </aside>
 
   <!-- Phone app -->
@@ -345,7 +345,7 @@
         <div class="card">
           <h3>How does it work?</h3>
           <p>1. Pick a small task in your free time &nbsp;·&nbsp; 2. Watch <b>5–10 ads</b> with the task and earn coins for every ad you watch in full (<b>100 coins = $1</b>) &nbsp;·&nbsp;
-             3. Once your balance reaches <b>1,000 coins ($10)</b>, withdraw in <b>USDT crypto (BEP20)</b> &nbsp;·&nbsp;
+             3. Once your balance reaches <b>1,000 coins ($10)</b>, withdraw to <b>Trust Wallet only (USDT, BEP20)</b> &nbsp;·&nbsp;
              4. Refer friends — you get an extra <b>10% lifetime</b> share of their earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
         </div>
       </section>
@@ -428,7 +428,7 @@
              3. Your friend joins and watches ads — you keep receiving <b>10%</b> of their earnings, for life &nbsp;·&nbsp;
              4. Once your friend earns their first <b>100 coins ($1)</b>, they count as “active” &nbsp;·&nbsp;
              5. As soon as you reach <b>10 active friends</b>, the <b>$10 (1,000 coins)</b> bonus is credited automatically —
-             then, once your balance reaches 1,000 coins, you can also withdraw in USDT (BEP20).</p>
+             then, once your balance reaches 1,000 coins, you can also withdraw to Trust Wallet only (USDT, BEP20).</p>
         </div>
 
       </section>
@@ -439,18 +439,18 @@
         <div id="walletAlert"></div>
         <div class="card">
           <h3>Withdraw request</h3>
-          <p>The minimum withdrawal is <b>$10.00</b>, meaning <b>1,000 coins</b> (100 coins = $1). Balance: <b id="walletBalance">0 coins</b></p>
+          <p>The minimum withdrawal is <b>$10.00</b>, meaning <b>1,000 coins</b> (100 coins = $1). Payouts are sent to <b>Trust Wallet only</b> (USDT, BEP20 network). Balance: <b id="walletBalance">0 coins</b></p>
           <label class="f" id="methodLabel">Payout method</label>
           <div class="methods" role="group" aria-labelledby="methodLabel" style="grid-template-columns:1fr">
-            <button class="method on" data-method="USDT">USDT crypto</button>
+            <button class="method on" data-method="USDT">Trust Wallet · USDT only</button>
           </div>
           <label class="f" id="networkLabel">Network</label>
           <div class="methods" role="group" aria-labelledby="networkLabel" style="grid-template-columns:1fr">
             <button class="method on" data-network="BEP20">BEP20 · BNB Smart Chain</button>
           </div>
-          <label class="f" for="payDetail" id="payDetailLabel">USDT wallet address (BEP20)</label>
-          <input type="text" id="payDetail" placeholder="0x… paste your BEP20 USDT address" autocomplete="off" spellcheck="false">
-          <p class="hint" style="margin-top:8px"><b>Please note:</b> only enter a USDT address on the <b>BEP20 (BNB Smart Chain)</b> network.
+          <label class="f" for="payDetail" id="payDetailLabel">Enter your Trust Wallet BEP20 address</label>
+          <input type="text" id="payDetail" placeholder="Enter your Trust Wallet BEP20 address (0x…)" autocomplete="off" spellcheck="false">
+          <p class="hint" style="margin-top:8px"><b>Please note:</b> payouts go to <b>Trust Wallet only</b>. Only enter your Trust Wallet USDT address on the <b>BEP20 (BNB Smart Chain)</b> network.
             Entering an address from another network (TRC20, TON, etc.) could mean your USDT is lost forever.</p>
           <label class="f" for="payAmount">Amount (USDT) · 1 USDT ≈ $1</label>
           <input type="number" id="payAmount" min="10" step="0.01" placeholder="10.00">
@@ -481,7 +481,7 @@
           <h3>Coin rules</h3>
           <ul class="road">
             <li class="done"><span class="st">¢</span><div><b>100 coins = $1</b><span>Earn coins by completing tasks and watching ads in full.</span></div></li>
-            <li class="done"><span class="st">✓</span><div><b>Withdraw at 1,000 coins</b><span>Minimum withdrawal is 1,000 coins ($10), paid in USDT on the BEP20 network.</span></div></li>
+            <li class="done"><span class="st">✓</span><div><b>Withdraw at 1,000 coins</b><span>Minimum withdrawal is 1,000 coins ($10), paid to Trust Wallet only (USDT, BEP20 network).</span></div></li>
             <li class="done"><span class="st">%</span><div><b>Referral: 10% for life</b><span>Plus a 1,000 coins ($10) bonus when 10 friends become active (each first earns 100 coins).</span></div></li>
           </ul>
         </div>
@@ -815,7 +815,7 @@
       alertBox.innerHTML = '<div class="alert ok">Congratulations! Your balance has reached 1,000 coins ($10) — you can now send a withdrawal request.</div>';
       document.getElementById("paySubmit").disabled = false;
       document.getElementById("payHint").textContent =
-        "Check your USDT BEP20 address carefully before submitting. You can also confirm the request in @alusemoney_bot with /withdraw.";
+        "Check your Trust Wallet USDT (BEP20) address carefully before submitting. You can also confirm the request in @alusemoney_bot with /withdraw.";
       var amt = document.getElementById("payAmount");
       if(!amt.value) amt.value = (bal / COINS_PER_DOLLAR).toFixed(2);
     }else{
@@ -1041,7 +1041,7 @@
   document.getElementById("paySubmit").addEventListener("click", function(){
     var detail = document.getElementById("payDetail").value.trim();
     var amount = parseFloat(document.getElementById("payAmount").value);
-    if(detail.length < 15){ toast("Enter a valid USDT BEP20 wallet address — that address looks too short."); return; }
+    if(detail.length < 15){ toast("Enter a valid Trust Wallet USDT (BEP20) address — that address looks too short."); return; }
     if(isNaN(amount) || amount < MIN_WITHDRAW){ toast("The amount must be at least 10 USDT (1,000 coins)."); return; }
     var needCoins = Math.round(amount * COINS_PER_DOLLAR);
     if(needCoins > state.coins){ toast("You cannot withdraw more than your balance. Balance: " + coins(state.coins)); return; }
@@ -1076,12 +1076,12 @@
   });
   function copyInviteMsg(){
     var msg = "Join me on ALUSE MONEY on Telegram and earn coins by doing small tasks and watching ads! " +
-      "100 coins = $1, and at 1,000 coins ($10) you can withdraw in USDT (BEP20). " +
+      "100 coins = $1, and at 1,000 coins ($10) you can withdraw to Trust Wallet (USDT, BEP20). " +
       "Join with my referral link: " + REFERRAL_LINK;
     copyText(msg, "Invite message copied!");
   }
   document.getElementById("shareReferral").addEventListener("click", function(){
-    var text = "Join me on ALUSE MONEY and earn coins (100 coins = $1) by doing small tasks and watching ads. Withdraw at 1,000 coins ($10) in USDT (BEP20):";
+    var text = "Join me on ALUSE MONEY and earn coins (100 coins = $1) by doing small tasks and watching ads. Withdraw at 1,000 coins ($10) to Trust Wallet (USDT, BEP20):";
     window.open("https://t.me/share/url?url=" + encodeURIComponent(REFERRAL_LINK) +
                 "&text=" + encodeURIComponent(text), "_blank", "noopener");
   });
