@@ -388,9 +388,14 @@
         </div>
 
         <div class="stats">
-          <div class="stat"><b id="refTotal">0</b><span>Referred friends</span></div>
-          <div class="stat"><b id="refActive">0/10</b><span>Active friends</span></div>
-          <div class="stat"><b id="refEarned">0 coins</b><span>Referral earnings</span></div>
+          <div class="stat"><b id="refTotal">—</b><span>Referred friends</span></div>
+          <div class="stat"><b id="refActive">—/10</b><span>Active friends</span></div>
+          <div class="stat"><b id="refEarned">—</b><span>Referral earnings</span></div>
+        </div>
+        <div class="alert ok">Your live referral count is tracked by the bot. Open
+          <b>@alusemoney_bot</b> in Telegram and send <b>/referral</b> to see how many friends
+          joined with your link, your active earners and your commission.
+          <button class="primary" id="openBotReferral" style="margin-top:10px">Open @alusemoney_bot</button>
         </div>
 
         <div class="card">
@@ -419,9 +424,10 @@
         <div class="card">
           <h3>How do you get the bonus?</h3>
           <p>1. Send your referral link to your friends &nbsp;·&nbsp;
-             2. Your friend joins and watches ads — you keep receiving <b>10%</b> of their earnings, for life &nbsp;·&nbsp;
-             3. Once your friend earns their first <b>100 coins ($1)</b>, they count as “active” &nbsp;·&nbsp;
-             4. As soon as you reach <b>10 active friends</b>, claim the <b>$10 (1,000 coins)</b> bonus —
+             2. Your friend opens the link and presses <b>Start</b> in the @alusemoney_bot chat — only then is the referral counted. Opening the app alone does not count &nbsp;·&nbsp;
+             3. Your friend joins and watches ads — you keep receiving <b>10%</b> of their earnings, for life &nbsp;·&nbsp;
+             4. Once your friend earns their first <b>100 coins ($1)</b>, they count as “active” &nbsp;·&nbsp;
+             5. As soon as you reach <b>10 active friends</b>, the <b>$10 (1,000 coins)</b> bonus is credited automatically —
              then, once your balance reaches 1,000 coins, you can also withdraw in USDT (BEP20).</p>
         </div>
 
@@ -770,10 +776,12 @@
     document.getElementById("statEarned").textContent = coins(state.earnedCoins);
     document.getElementById("statAds").textContent = state.adsWatched;
 
-    /* Referral UI */
-    document.getElementById("refTotal").textContent = state.refTotal;
-    document.getElementById("refActive").textContent = state.refActive + "/" + MILESTONE_FRIENDS;
-    document.getElementById("refEarned").textContent = coins(state.refEarnedCoins);
+    /* Referral UI: live counts live in the bot database, not on this
+       static page, so never show invented zeros here. The bot's
+       /referral command shows the real numbers. */
+    document.getElementById("refTotal").textContent = "—";
+    document.getElementById("refActive").textContent = "—/" + MILESTONE_FRIENDS;
+    document.getElementById("refEarned").textContent = "—";
     var dots = "";
     for(var i = 0; i < MILESTONE_FRIENDS; i++)
       dots += '<i class="' + (i < state.refActive ? "on" : "") + '"></i>';
@@ -792,15 +800,15 @@
       claimBtn.textContent = "Claim $10 bonus (1,000 coins)";
     }else{
       document.getElementById("milestoneText").innerHTML =
-        "<b>" + state.refActive + "/" + MILESTONE_FRIENDS + " active friends.</b> A friend counts as “active” once they have watched ads and earned their " +
-        "first <b>100 coins ($1)</b>. With <b>" + (MILESTONE_FRIENDS - state.refActive) +
-        " more active friends</b>, the <b>1,000 coins ($10)</b> bonus will unlock.";
+        "A friend counts as “active” once they have watched ads and earned their " +
+        "first <b>100 coins ($1)</b>. When <b>10 friends</b> are active, the " +
+        "<b>1,000 coins ($10)</b> bonus is credited automatically. Send <b>/referral</b> " +
+        "to @alusemoney_bot to see your live active-friend count.";
       claimBtn.disabled = true;
-      claimBtn.textContent = "Claim $10 bonus (1,000 coins)";
+      claimBtn.textContent = "Bonus credits automatically at 10 active friends";
     }
-    document.getElementById("homeReferSub").textContent = state.bonusClaimed
-      ? "10% lifetime commission is running · $10 bonus claimed"
-      : state.refActive + "/10 active friends · get a $10 bonus for 10 active friends";
+    document.getElementById("homeReferSub").textContent =
+      "Get a $10 bonus for 10 active friends too. See your referral link →";
 
     var alertBox = document.getElementById("walletAlert");
     if(bal >= MIN_WITHDRAW_COINS){
@@ -1076,6 +1084,14 @@
     var text = "Join me on ALUSE MONEY and earn coins (100 coins = $1) by doing small tasks and watching ads. Withdraw at 1,000 coins ($10) in USDT (BEP20):";
     window.open("https://t.me/share/url?url=" + encodeURIComponent(REFERRAL_LINK) +
                 "&text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+  var openBotBtn = document.getElementById("openBotReferral");
+  if(openBotBtn) openBotBtn.addEventListener("click", function(){
+    var url = "https://t.me/alusemoney_bot";
+    var tg3 = window.Telegram && window.Telegram.WebApp;
+    if(tg3 && tg3.openTelegramLink) tg3.openTelegramLink(url);
+    else window.open(url, "_blank", "noopener");
+    toast("Send /referral in the bot chat to see your live count.");
   });
   document.getElementById("copyInvite").addEventListener("click", copyInviteMsg);
   document.getElementById("copyInvite2").addEventListener("click", copyInviteMsg);
