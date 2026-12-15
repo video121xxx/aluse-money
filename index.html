@@ -110,6 +110,7 @@
   .stat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px 12px; text-align:center}
   .stat b{font-family:"Sora",sans-serif; font-size:18px; display:block; font-variant-numeric:tabular-nums}
   .stat span{font-size:11.5px; color:var(--muted); font-weight:600}
+  button.stat{font:inherit; color:inherit; cursor:pointer; width:100%}
 
   .sec-head{display:flex; justify-content:space-between; align-items:center; margin:18px 2px 10px}
   .sec-head h3{font-size:16.5px}
@@ -343,7 +344,7 @@
 
         <div class="stats">
           <div class="stat"><b id="statTasks">0</b><span>Tasks done</span></div>
-          <div class="stat"><b id="statEarned">0 coins</b><span>Total earned</span></div>
+          <button type="button" class="stat" data-goto="referral" aria-label="Friends referred — open referral page"><b id="statReferrals">—</b><span>Friends referred</span></button>
           <div class="stat"><b id="statAds">0</b><span>Ads watched</span></div>
         </div>
 
@@ -865,9 +866,11 @@
 
     var doneCount = Object.keys(state.done).length;
     document.getElementById("statTasks").textContent = doneCount;
-    document.getElementById("statEarned").textContent =
-      coins(Math.max(state.earnedCoins, claimedCoins + pendingClaim.ads * AD_REWARD_COINS));
     document.getElementById("statAds").textContent = state.adsWatched;
+    /* Friends referred: real count lives in the bot database, not on
+       this static page — show "—", never an invented number. Tapping
+       the box opens the Refer tab. */
+    document.getElementById("statReferrals").textContent = "—";
 
     /* Referral UI: live counts live in the bot database, not on this
        static page, so never show invented zeros here. The bot's
