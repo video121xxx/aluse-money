@@ -84,7 +84,7 @@
   @media (prefers-reduced-motion: reduce){ .view.active{animation:none} html{scroll-behavior:auto} }
 
   .greet{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin:8px 2px 14px}
-  .greet small{color:var(--muted); font-weight:600; font-size:13px}
+  .greet small{color:var(--ink); font-weight:800; font-size:18px; white-space:nowrap; font-family:"Sora",sans-serif}
   .greet h2{font-size:21px; margin-top:2px}
   .clock{text-align:right}
   .clock .time{font-family:"Sora",sans-serif; font-weight:800; font-size:20px; color:var(--blue-d); font-variant-numeric:tabular-nums}
@@ -175,7 +175,6 @@
   @keyframes flame{from{transform:scale(1) rotate(-2deg)} to{transform:scale(1.16) rotate(2.5deg)}}
   @media (prefers-reduced-motion: reduce){ .streak .fire{animation:none} }
   .streak .day{font-family:"Sora",sans-serif; font-weight:800; font-size:19px; color:#e85d04; font-variant-numeric:tabular-nums}
-  .streak small{display:block; color:var(--muted); font-size:11.5px; font-weight:600; margin-top:2px}
   .streak-dots{display:flex; gap:3px; justify-content:flex-end; margin-top:5px}
   .streak-dots i{width:7px;height:7px;border-radius:50%;background:var(--chip)}
   .streak-dots i.on{background:#f48c06}
@@ -323,15 +322,11 @@
         <div class="greet">
           <div class="greet-left">
             <div class="avatar home-avatar" id="homeAvatar">G</div>
-            <div>
-              <small id="greetLine">Hello,</small>
-              <h2 id="userName">Guest User</h2>
-            </div>
+            <small id="greetLine">Hello</small>
           </div>
           <div class="streak" aria-label="Daily streak">
             <span class="fire" aria-hidden="true">🔥</span>
             <span class="day" id="streakDay">Day 1</span>
-            <small id="streakHint">Watch an ad today to start your streak</small>
             <span class="streak-dots" id="streakDots" aria-hidden="true"></span>
           </div>
         </div>
@@ -339,7 +334,6 @@
         <div class="balance" id="balanceCard" role="button" tabindex="0" aria-label="Open Wallet">
           <small>Your coin balance · 100 coins = $1</small>
           <div class="amt" id="balanceAmt">0 coins</div>
-          <div class="sub" id="balanceUsd">100 coins = $1 · Withdraw from 1,000 coins ($10)</div>
           <div class="progress" role="progressbar" aria-label="Progress to withdrawal" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div>
           <div class="row">
             <span id="progressText">Withdraw from 1,000 coins ($10)</span>
@@ -592,7 +586,6 @@
   }catch(e){}
 
   var displayName = tgUser ? (tgUser.first_name + (tgUser.last_name ? " " + tgUser.last_name : "")) : "Guest User";
-  document.getElementById("userName").textContent = displayName;
   document.getElementById("profileName").textContent = displayName;
   /* Each user sees their OWN Telegram profile photo, left of their
      name (Home + Profile). Fallback: initials circle. */
@@ -650,7 +643,7 @@
     var now = new Date();
     var h = now.getHours();
     document.getElementById("greetLine").textContent =
-      h < 12 ? "Good morning," : h < 17 ? "Good afternoon," : "Good evening,";
+      h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
   }
   tickClock(); setInterval(tickClock, 20000);
 
@@ -738,10 +731,6 @@
     var alive = streak.count > 0 && (streak.last === today || streak.last === localDateStr(y));
     var shown = alive ? streak.count : 1;
     document.getElementById("streakDay").textContent = "Day " + shown;
-    document.getElementById("streakHint").textContent =
-      streak.last === today ? "Streak active today — come back tomorrow!"
-      : alive ? "Watch an ad today to keep your streak"
-      : "Watch an ad today to start your streak";
     var dots = "";
     for(var i = 0; i < 7; i++)
       dots += '<i class="' + (alive && i < Math.min(streak.count,7) ? "on" : "") + '"></i>';
@@ -862,9 +851,6 @@
     var pendingCoins = Math.round(pendingClaim.ads * AD_REWARD_COINS * 10) / 10;
     var totalCoins = Math.round((claimedCoins + pendingCoins) * 10) / 10;
     document.getElementById("balanceAmt").textContent = coins(totalCoins);
-    document.getElementById("balanceUsd").textContent = pendingCoins > 0
-      ? coins(pendingCoins) + " ready in your wallet"
-      : "100 coins = $1 · Withdraw from 1,000 coins ($10)";
     document.getElementById("walletBalance").textContent = "";
     var pct = Math.min(100, totalCoins / MIN_WITHDRAW_COINS * 100);
     document.getElementById("progressFill").style.width = pct + "%";
