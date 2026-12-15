@@ -268,7 +268,7 @@
   <aside class="side">
     <span class="badge"><span class="dot"></span> Open in Telegram: <a href="https://t.me/alusemoney_bot" target="_blank" rel="noopener" style="color:var(--blue-d)">@alusemoney_bot</a></span>
     <h1>Small tasks,<br><span class="hl">real earnings</span> —<br>inside Telegram.</h1>
-    <p class="lead">Do a small task in your free time, watch <b>5–10 rewarded ads</b> to complete it, and earn
+    <p class="lead">Do a small task in your free time, watch <b>10 rewarded ads</b> to complete it, and earn
       <b>coins</b> — <b>100 coins = $1</b>. You earn coins for every ad you watch in full, and once your
       balance reaches <b>1,000 coins ($10)</b> you can withdraw to <b>Trust Wallet only (USDT, BEP20)</b>. Referrals earn an extra
       <b>10% lifetime commission</b> on a friend's coin earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
@@ -277,7 +277,7 @@
         <p>Start <b>@alusemoney_bot</b> on Telegram. The bot checks in the chat whether you joined the
         <b>@alusemoney</b> channel — after joining, the ALUSE MONEY app button appears and the app opens straight to Home.</p></div></div>
       <div class="step"><div class="n">2</div><div><b>Do tasks, watch ads</b>
-        <p>Pick a task and watch <b>5–10 rewarded ads</b> with it. Coins are credited only after an ad is watched in full.</p></div></div>
+        <p>Pick a task and watch <b>10 rewarded ads</b> with it. Coins are credited only after an ad is watched in full.</p></div></div>
       <div class="step"><div class="n">3</div><div><b>Earn coins — 100 coins = $1</b>
         <p>You earn coins for every ad you watch in full. Tap Claim in the app after the ads and the bot credits the coins to your balance.</p></div></div>
       <div class="step"><div class="n">4</div><div><b>Refer friends — 10% + $10 bonus</b>
@@ -345,7 +345,7 @@
 
         <div class="card">
           <h3>How does it work?</h3>
-          <p>1. Pick a small task in your free time &nbsp;·&nbsp; 2. Watch <b>5–10 ads</b> with the task and earn coins for every ad you watch in full (<b>100 coins = $1</b>) &nbsp;·&nbsp;
+          <p>1. Pick a small task in your free time &nbsp;·&nbsp; 2. Watch <b>10 ads</b> with the task and earn coins for every ad you watch in full (<b>100 coins = $1</b>) &nbsp;·&nbsp;
              3. Once your balance reaches <b>1,000 coins ($10)</b>, withdraw to <b>Trust Wallet only (USDT, BEP20)</b> &nbsp;·&nbsp;
              4. Refer friends — you get an extra <b>10% lifetime</b> share of their earnings, plus a <b>$10 bonus</b> for <b>10 active friends</b>.</p>
         </div>
@@ -355,15 +355,8 @@
       <section class="view" id="view-tasks">
         <div class="greet"><div><small>Got some free time?</small><h2>Earn by doing tasks</h2></div></div>
 
-        <div class="chips" id="filterChips" role="group" aria-label="Task filter">
-          <button class="chip on" data-filter="all">All</button>
-          <button class="chip" data-filter="quick">Quick · 2 min</button>
-          <button class="chip" data-filter="survey">Survey</button>
-          <button class="chip" data-filter="skill">Skill</button>
-        </div>
         <div id="taskList"></div>
-        <p class="hint">Each task shows the coins you can earn. Coins are credited only after an ad is
-          watched in full (<b>100 coins = $1</b>).</p>
+        <p class="hint">Only 4 tasks — each one has 10 ads back to back, so you earn more coins in one go. Coins are credited only after an ad is watched in full (<b>100 coins = $1</b>).</p>
       </section>
 
       <!-- REFERRAL -->
@@ -375,44 +368,10 @@
              not a single coin will be deducted from your friend's coins.</p>
         </div>
 
-        <div class="reward-grid">
-          <div class="reward-box">
-            <span class="big">10%</span>
-            <b>Lifetime commission</b>
-            <p>You get 10% extra coins on everything your friend earns. If your friend earns 100 coins, you get 10 coins.</p>
-          </div>
-          <div class="reward-box">
-            <span class="big">$10</span>
-            <b>Milestone bonus</b>
-            <p>When 10 friends become active, ALUSE MONEY pays a 1,000 coins ($10) bonus.</p>
-          </div>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><b id="refTotal">—</b><span>Referred friends</span></div>
-          <div class="stat"><b id="refActive">—/10</b><span>Active friends</span></div>
-          <div class="stat"><b id="refEarned">—</b><span>Referral earnings</span></div>
-        </div>
-        <div class="alert ok">Your live referral count is tracked by the bot. Open
-          <b>@alusemoney_bot</b> in Telegram and send <b>/referral</b> to see how many friends
-          joined with your link, your active earners and your commission.
-          <button class="primary" id="openBotReferral" style="margin-top:10px">Open @alusemoney_bot</button>
-        </div>
-
-        <div class="card">
-          <h3>Progress to the $10 bonus</h3>
-          <p id="milestoneText"><b>0/10 active friends.</b> A friend counts as “active” once they have watched ads and earned their
-             first <b>100 coins ($1)</b>. As soon as 10 friends are active, the <b>1,000 coins ($10)</b> bonus will unlock.</p>
-          <div class="milestone-dots" id="milestoneDots" aria-hidden="true"></div>
-          <p class="hint" id="milestoneHint">Please note: the bonus is not paid for just joining / signing up — it is paid when a friend becomes active.
-             That is why this bonus can truly be paid without the app shutting down.</p>
-          <button class="primary" id="claimBonus" disabled>Claim $10 bonus (1,000 coins)</button>
-        </div>
-
         <div class="alert ok" id="invitedBy" style="display:none"></div>
         <div class="card">
           <h3>Your referral link</h3>
-          <p>Send this link to your friends. Your link carries your own referral code, so we know who joined through you.</p>
+          <p>Share your link with Telegram users. Your link carries your own referral code, so we know who joined through you.</p>
           <div class="link-box">
             <span class="url" id="referralLink">https://t.me/alusemoney_bot</span>
             <button id="copyReferralLink">Copy</button>
@@ -420,6 +379,21 @@
           <p class="hint" id="referralCodeLine">Open ALUSE MONEY from @alusemoney_bot to activate your personal referral link.</p>
           <button class="primary" id="shareReferral" style="margin-top:12px">Share on Telegram</button>
           <button class="ghost" id="copyInvite2">Copy invite message</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="refTotal">—</b><span>Referred friends</span></div>
+          <div class="stat"><b id="refActive">—/10</b><span>Active friends</span></div>
+          <div class="stat"><b id="refEarned">—</b><span>Referral earnings</span></div>
+        </div>
+
+        <div class="card">
+          <h3>Progress to the $10 bonus</h3>
+          <p id="milestoneText"><b>0/10 active friends.</b> A friend counts as “active” once they have watched ads and earned their
+             first <b>100 coins ($1)</b>. As soon as 10 friends are active, the <b>1,000 coins ($10)</b> bonus will unlock.</p>
+          <div class="milestone-dots" id="milestoneDots" aria-hidden="true"></div>
+          <p class="hint" id="milestoneHint">Please note: the bonus is not paid for just joining / signing up — it is paid when a friend becomes active.</p>
+          <button class="primary" id="claimBonus" disabled>Claim $10 bonus (1,000 coins)</button>
         </div>
 
         <div class="card">
@@ -436,30 +410,18 @@
 
       <!-- WALLET -->
       <section class="view" id="view-wallet">
-        <div class="greet"><div><small>Wallet</small><h2>Withdraw your money</h2></div></div>
-        <div id="walletAlert"></div>
+        <div class="greet"><div><small>Wallet</small><h2>Request withdrawal</h2></div></div>
+        <div id="claimCard"></div>
         <div class="card">
-          <h3>Withdraw request</h3>
-          <p>The minimum withdrawal is <b>$10.00</b>, meaning <b>1,000 coins</b> (100 coins = $1). Payouts are sent to <b>Trust Wallet only</b> (USDT, BEP20 network). Your real balance is tracked by the bot — send <b>/balance</b> to @alusemoney_bot. <b id="walletBalance"></b></p>
-          <label class="f" id="methodLabel">Payout method</label>
-          <div class="methods" role="group" aria-labelledby="methodLabel" style="grid-template-columns:1fr">
-            <button class="method on" data-method="USDT">Trust Wallet · USDT only</button>
-          </div>
-          <label class="f" id="networkLabel">Network</label>
-          <div class="methods" role="group" aria-labelledby="networkLabel" style="grid-template-columns:1fr">
-            <button class="method on" data-network="BEP20">BEP20 · BNB Smart Chain</button>
-          </div>
+          <h3>Withdraw money</h3>
+          <p>Minimum <b>1,000 coins ($10)</b> · 100 coins = $1 · <b>Trust Wallet only</b> (USDT, BEP20). <b id="walletBalance"></b></p>
           <label class="f" for="payDetail" id="payDetailLabel">Enter your Trust Wallet BEP20 address</label>
           <input type="text" id="payDetail" placeholder="Enter your Trust Wallet BEP20 address (0x…)" autocomplete="off" spellcheck="false">
-          <p class="hint" style="margin-top:8px"><b>Please note:</b> payouts go to <b>Trust Wallet only</b>. Only enter your Trust Wallet USDT address on the <b>BEP20 (BNB Smart Chain)</b> network.
-            Entering an address from another network (TRC20, TON, etc.) could mean your USDT is lost forever.</p>
-          <label class="f" for="payAmount">Amount (USDT) · 1 USDT ≈ $1</label>
+          <label class="f" for="payAmount">Amount (USDT)</label>
           <input type="number" id="payAmount" min="10" step="0.01" placeholder="10.00">
-          <button class="primary" id="paySubmit" disabled>Withdraw</button>
-          <p class="hint" id="payHint">Confirm the withdrawal in @alusemoney_bot with /withdraw once your bot balance reaches 1,000 coins ($10).</p>
+          <button class="primary" id="paySubmit" disabled>Request withdrawal</button>
+          <p class="hint" id="payHint">Confirm in @alusemoney_bot with /withdraw.</p>
         </div>
-
-        <div id="claimCard"></div>
         <div class="sec-head"><h3>History</h3></div>
         <div class="card" id="historyCard"><div class="empty">Nothing here yet.<br>Earn your first coins and your history will appear here.</div></div>
       </section>
@@ -470,14 +432,8 @@
           <div class="avatar" id="avatar">G</div>
           <div>
             <h2 id="profileName">Guest User</h2>
-            <p id="profileSub">Open via @alusemoney_bot</p>
+            <p id="profileSub">UID: —</p>
           </div>
-        </div>
-        <div class="card">
-          <h3>Telegram connection</h3>
-          <p id="tgStatus">Open ALUSE MONEY from
-            <a href="https://t.me/alusemoney_bot" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">@alusemoney_bot</a>
-            on Telegram so your account, coin balance and referral link are recognised automatically — no separate login is needed.</p>
         </div>
         <div class="card">
           <h3>Coin rules</h3>
@@ -574,10 +530,18 @@
      Reward ONLY when the Promise resolves with
      reward_event_type === 'valued' (Monetag docs: the Promise also
      resolves on early close, and 'non_valued' events are unpaid). */
+  /* Full-watch only (Adil, 2026-12-16): an ad closed after 1-2
+     seconds must never earn. Coin counts only if Monetag confirms
+     'valued' AND at least MIN_AD_WATCH_MS elapsed since the ad
+     started. There is no manual Complete button that can bypass
+     this: Claim unlocks only after the required number of valued,
+     full-length ads. */
+  var MIN_AD_WATCH_MS = 10000;
   function showMonetagAd(onRewarded, onUnavailable){
     if(typeof window.show_12501565 !== "function"){
       onUnavailable("unavailable"); return;
     }
+    var adStartedAt = Date.now();
     var nonce = Math.random().toString(36).slice(2, 10);
     var ymid = (tgUser ? "u" + tgUser.id + "_" : "guest_") + nonce;
     var result;
@@ -587,9 +551,14 @@
       onUnavailable("unavailable"); return;
     }
     result.then(function(res){
-      if(res && res.reward_event_type === "valued") onRewarded(AD_REWARD_COINS);
+      var watchedMs = Date.now() - adStartedAt;
+      if(res && res.reward_event_type === "valued" && watchedMs >= MIN_AD_WATCH_MS)
+        onRewarded(AD_REWARD_COINS);
+      else if(watchedMs < MIN_AD_WATCH_MS) onUnavailable("tooearly");
       else onUnavailable("notcounted");
-    }, function(){ onUnavailable("unavailable"); });
+    }, function(){
+      onUnavailable(Date.now() - adStartedAt < MIN_AD_WATCH_MS ? "tooearly" : "unavailable");
+    });
   }
 
   /* ---------- Telegram WebApp (when opened inside the bot) ---------- */
@@ -607,9 +576,7 @@
   document.getElementById("profileName").textContent = displayName;
   document.getElementById("avatar").textContent = displayName.charAt(0).toUpperCase();
   if(tgUser){
-    document.getElementById("profileSub").textContent = tgUser.username ? "@" + tgUser.username : "Telegram user";
-    document.getElementById("tgStatus").textContent =
-      "Connected via Telegram. User ID: " + tgUser.id + " — your coin balance and referrals are tracked against this ID.";
+    document.getElementById("profileSub").textContent = "UID: " + tgUser.id;
   }
 
   /* ---------- Referral link: full + tracked ----------
@@ -669,33 +636,17 @@
   var BG = {check:"#e7f7ee",survey:"#e3f2fb",tag:"#efe9fe",lang:"#fdf2df",app:"#fde9ef",data:"#e0f5f4",quiz:"#fdecec",friend:"#e3f2fb"};
 
   var TASKS = [
-    {id:"checkin", cat:"quick", icon:"check", title:"Daily check-in", meta:"30 seconds · once a day", ads:5, type:"timer", secs:3,
-     desc:"A small coin reward just for opening the app and checking in. Available once a day."},
-    {id:"survey1", cat:"survey", icon:"survey", title:"2-minute survey: online shopping", meta:"2 min · 3 questions", ads:7, type:"choice",
-     desc:"Companies run surveys like this to learn what their customers prefer. Answer honestly.",
-     q:"What do you mostly shop online for?",
-     options:["Clothes and fashion","Mobile / electronics","Groceries and household items","I don't shop online much"]},
-    {id:"tag1", cat:"quick", icon:"tag", title:"Put the photo in the right category", meta:"1 min · data labeling", ads:5, type:"choice",
-     desc:"Categorizing photos for AI training is a common micro-task.",
-     q:"A photo shows a match being played in a cricket stadium. What category is it?",
-     options:["Food","Sports","Nature","Technology"]},
-    {id:"translate1", cat:"skill", icon:"lang", title:"Translate one line", meta:"2 min · English writing", ads:6, type:"text",
-     desc:"In translation tasks, you rewrite a short line in simple, clear English.",
-     q:"Rewrite this line in simple English: “I have to wake up early tomorrow morning”",
-     placeholder:"Write your translation here…"},
-    {id:"appfeedback", cat:"skill", icon:"app", title:"Try a new app and give feedback", meta:"5 min · app testing", ads:10, type:"text",
-     desc:"App companies collect feedback from real users — what you liked and what felt confusing.",
-     q:"Imagine you tried a new shopping app. Write your feedback in 1–2 lines:",
-     placeholder:"e.g. The app is fast, but the payment page felt confusing…"},
-    {id:"data1", cat:"quick", icon:"data", title:"Verify the data", meta:"1 min · choose the correct entry", ads:5, type:"choice",
-     desc:"Fixing incorrect data is also a paid micro-task. Choose the correct one.",
-     q:"The bill total is ₹1,250, but the entry says ₹1,520. Which entry is correct?",
-     options:["₹1,520","₹1,250","₹1,025","₹2,150"]},
-    {id:"quiz1", cat:"survey", icon:"quiz", title:"Daily quiz: 1 question", meta:"1 min · general knowledge", ads:5, type:"choice",
+    {id:"checkin", cat:"quick", icon:"check", title:"Daily check-in", meta:"Once a day", ads:10, type:"timer", secs:0,
+     desc:"A small coin reward just for opening the app and checking in. Tap Start once and the ads will play one after another."},
+    {id:"quiz1", cat:"survey", icon:"quiz", title:"Daily quiz: 1 question", meta:"1 min · general knowledge", ads:10, type:"choice",
      desc:"A short daily quiz — choose the correct answer, then watch the ads to earn your coins.",
      q:"What is the capital of India?",
      options:["Mumbai","Kolkata","New Delhi","Chennai"]},
-    {id:"refer", cat:"skill", icon:"friend", title:"Bonus round: invite a friend", meta:"Bonus · invite + ads", ads:8, type:"timer", secs:3,
+    {id:"survey1", cat:"survey", icon:"survey", title:"2-minute survey: online shopping", meta:"2 min · 3 questions", ads:10, type:"choice",
+     desc:"Companies run surveys like this to learn what their customers prefer. Answer honestly.",
+     q:"What do you mostly shop online for?",
+     options:["Clothes and fashion","Mobile / electronics","Groceries and household items","I don't shop online much"]},
+    {id:"refer", cat:"skill", icon:"friend", title:"Bonus round: invite a friend", meta:"Bonus · invite + ads", ads:10, type:"timer", secs:0,
      desc:"Invite a friend with your tracked referral link from the Refer tab: you earn an extra 10% of their coin earnings for life, plus a $10 (1,000 coins) bonus when 10 friends become active (each first earns 100 coins). This round also earns you coins for its ads."}
   ];
 
@@ -714,6 +665,15 @@
   }catch(e){}
   function savePendingClaim(){
     try{ localStorage.setItem(claimKey, JSON.stringify(pendingClaim)); }catch(e){}
+  }
+  /* Coins already sent to the bot via Claim on this device, kept so
+     the balance card shows a real number instead of a dash after
+     claiming. The authoritative balance is still bot /balance. */
+  var claimedKey = "aluse_claimed_coins_" + (tgUser ? tgUser.id : "guest");
+  var claimedCoins = 0;
+  try{ claimedCoins = parseFloat(localStorage.getItem(claimedKey)) || 0; }catch(e){}
+  function saveClaimedCoins(){
+    try{ localStorage.setItem(claimedKey, String(claimedCoins)); }catch(e){}
   }
   function addPendingAd(){
     if(!pendingClaim.code)
@@ -736,6 +696,8 @@
     /* Batch handed to the bot; start a fresh batch for future ads.
        If the bot asks you to join the channel first, tap the same
        claim link in the bot chat again after joining. */
+    claimedCoins = Math.round((claimedCoins + pendingClaim.ads * AD_REWARD_COINS) * 10) / 10;
+    saveClaimedCoins();
     pendingClaim = { ads:0, code:null };
     savePendingClaim();
     render();
@@ -785,7 +747,7 @@
          .forEach(function(t){ list.appendChild(taskCard(t)); });
     var home = document.getElementById("homeTasks");
     home.innerHTML = "";
-    TASKS.filter(function(t){ return !state.done[t.id]; }).slice(0,3)
+    TASKS.filter(function(t){ return !state.done[t.id]; }).slice(0,4)
          .forEach(function(t){ home.appendChild(taskCard(t)); });
     if(!home.children.length)
       home.innerHTML = '<div class="card"><p><b>All tasks are done!</b> New tasks will arrive tomorrow. Check your balance in the Wallet.</p></div>';
@@ -812,9 +774,20 @@
   function render(){
     /* Real balance lives in the bot database; this page cannot read
        it, so never invent a number here. */
-    document.getElementById("balanceAmt").textContent = "— coins";
-    document.getElementById("balanceUsd").textContent =
-      "Your real balance is in @alusemoney_bot — send /balance";
+    var pendingCoins = Math.round(pendingClaim.ads * AD_REWARD_COINS * 10) / 10;
+    if(pendingCoins > 0){
+      document.getElementById("balanceAmt").textContent = coins(pendingCoins) + " ready to claim";
+      document.getElementById("balanceUsd").textContent =
+        "Tap Claim below — the bot credits these coins. Then send /balance in @alusemoney_bot.";
+    }else if(claimedCoins > 0){
+      document.getElementById("balanceAmt").textContent = coins(claimedCoins) + " claimed";
+      document.getElementById("balanceUsd").textContent =
+        "Your coins are credited in @alusemoney_bot — send /balance to see your full balance.";
+    }else{
+      document.getElementById("balanceAmt").textContent = "0 coins";
+      document.getElementById("balanceUsd").textContent =
+        "Watch ads in full to earn coins. Your real balance is in @alusemoney_bot — send /balance";
+    }
     document.getElementById("walletBalance").textContent = "";
     document.getElementById("progressFill").style.width = "0%";
     document.getElementById("progressBar").setAttribute("aria-valuenow", 0);
@@ -837,7 +810,8 @@
 
     var doneCount = Object.keys(state.done).length;
     document.getElementById("statTasks").textContent = doneCount;
-    document.getElementById("statEarned").textContent = coins(state.earnedCoins);
+    document.getElementById("statEarned").textContent =
+      coins(Math.max(state.earnedCoins, claimedCoins + pendingClaim.ads * AD_REWARD_COINS));
     document.getElementById("statAds").textContent = state.adsWatched;
 
     /* Referral UI: live counts live in the bot database, not on this
@@ -866,22 +840,16 @@
       document.getElementById("milestoneText").innerHTML =
         "A friend counts as “active” once they have watched ads and earned their " +
         "first <b>100 coins ($1)</b>. When <b>10 friends</b> are active, the " +
-        "<b>1,000 coins ($10)</b> bonus is credited automatically. Send <b>/referral</b> " +
-        "to @alusemoney_bot to see your live active-friend count.";
+        "<b>1,000 coins ($10)</b> bonus is credited automatically.";
       claimBtn.disabled = true;
       claimBtn.textContent = "Bonus credits automatically at 10 active friends";
     }
     document.getElementById("homeReferSub").textContent =
       "Get a $10 bonus for 10 active friends too. See your referral link →";
 
-    var alertBox = document.getElementById("walletAlert");
-    alertBox.innerHTML = '<div class="alert warn">Your real balance is tracked by ' +
-      '<b>@alusemoney_bot</b>. Send <b>/balance</b> there to see your coins, and ' +
-      '<b>/withdraw</b> once you reach 1,000 coins ($10). Earn 0.1 coins for every ' +
-      'ad you watch in full — 100 coins = $1.</div>';
     document.getElementById("paySubmit").disabled = false;
     document.getElementById("payHint").textContent =
-      "Enter your Trust Wallet BEP20 address, then confirm the withdrawal in @alusemoney_bot with /withdraw.";
+      "Confirm in @alusemoney_bot with /withdraw.";
     renderTasks(currentFilter);
     renderHistory();
   }
@@ -928,11 +896,12 @@
   /* ---------- Task sheet ---------- */
   var overlay = document.getElementById("overlay");
   var sheetAction = document.getElementById("sheetAction");
-  var currentTask = null, timerId = null;
+  var currentTask = null, timerId = null, adTimerId = null;
 
   function closeSheet(){
     overlay.classList.remove("open");
     if(timerId){ clearInterval(timerId); timerId = null; }
+    if(adTimerId){ clearTimeout(adTimerId); adTimerId = null; }
     currentTask = null;
   }
   document.getElementById("sheetClose").addEventListener("click", closeSheet);
@@ -952,27 +921,10 @@
     sheetAction.disabled = false;
 
     if(task.type === "timer"){
-      body.innerHTML = '<div class="timerbar"><i id="timerFill"></i></div><p class="hint" id="timerText">Tap Start, the task will complete in ' +
-        task.secs + ' seconds.</p>';
-      sheetAction.textContent = "Start";
-      sheetAction.onclick = function(){
-        sheetAction.disabled = true;
-        sheetAction.textContent = "Task in progress…";
-        var started = Date.now(), total = task.secs * 1000;
-        timerId = setInterval(function(){
-          var pr = Math.min(100, (Date.now() - started) / total * 100);
-          var fill = document.getElementById("timerFill");
-          if(fill) fill.style.width = pr + "%";
-          if(pr >= 100){
-            clearInterval(timerId); timerId = null;
-            document.getElementById("timerText").textContent =
-              "Task done! Now you will need to watch " + task.ads + " ads for the coin reward.";
-            sheetAction.disabled = false;
-            sheetAction.textContent = "Start watching " + task.ads + " ads";
-            sheetAction.onclick = function(){ startAdPhase(task); };
-          }
-        }, 100);
-      };
+      body.innerHTML = '<p class="hint">Tap Start once — the ' + task.ads +
+        ' ads will open one after another. Watch each ad in full to earn coins.</p>';
+      sheetAction.textContent = "Start — watch " + task.ads + " ads";
+      sheetAction.onclick = function(){ startAdPhase(task); };
     }else if(task.type === "choice"){
       var q = document.createElement("p");
       q.style.cssText = "font-weight:700;font-size:15px;margin:12px 0 12px;line-height:1.5";
@@ -1013,61 +965,83 @@
     overlay.classList.add("open");
   }
 
-  /* ---------- Ad phase: 5–10 rewarded ads after the task ---------- */
+  /* ---------- Ad phase: ads play back to back after one tap ---------- */
   function startAdPhase(task){
-    var watched = 0, taskCoins = 0;
+    var watched = 0, taskCoins = 0, adRunning = false;
     var body = document.getElementById("sheetBody");
     var hint = document.getElementById("sheetHint");
     document.getElementById("sheetDesc").textContent =
-      "Task complete! Now watch " + task.ads +
-      " rewarded ads for your reward. You earn coins for every ad you watch in full (100 coins = $1).";
+      "Watch " + task.ads + " rewarded ads for your reward. They play one after another — " +
+      "you earn coins for every ad you watch in full (100 coins = $1).";
     hint.textContent = "You earn 0.1 coins for every ad watched in full. After the ads, tap Claim and the bot credits your balance.";
 
-    function paint(){
+    function paint(statusText){
       document.getElementById("sheetAds").textContent = watched + "/" + task.ads + " ads";
       var segs = "";
       for(var i = 0; i < task.ads; i++) segs += '<i class="' + (i < watched ? "on" : "") + '"></i>';
       body.innerHTML =
         '<p class="ad-progress-text">' + watched + '/' + task.ads + ' ads watched</p>' +
-        '<p class="ad-progress-sub">' + (watched >= task.ads
+        '<p class="ad-progress-sub">' + (statusText || (watched >= task.ads
           ? "All ads done — claim " + coins(taskCoins) + " in the bot!"
-          : (task.ads - watched) + ((task.ads - watched) === 1 ? " ad" : " ads") + " left · " + coins(taskCoins) + " earned so far") + '</p>' +
+          : (task.ads - watched) + ((task.ads - watched) === 1 ? " ad" : " ads") + " left · " + coins(taskCoins) + " earned so far")) + '</p>' +
         '<div class="segments" aria-hidden="true">' + segs + '</div>';
-      sheetAction.disabled = false;
       document.getElementById("sheetReward").textContent =
         watched > 0 ? coins(taskCoins) + " (" + usdOf(taskCoins) + ")" : taskRange(task);
-      if(watched >= task.ads){
-        sheetAction.textContent = "Claim " + coins(taskCoins) + " in the bot";
-        sheetAction.onclick = function(){ completeTask(task, taskCoins); };
-      }else{
-        sheetAction.textContent = "Watch ad " + (watched + 1) + " (" + watched + "/" + task.ads + ")";
-        sheetAction.onclick = function(){
-          sheetAction.disabled = true;
-          sheetAction.textContent = "Loading ad…";
-          showMonetagAd(function(adCoins){
-            watched++;
-            taskCoins = Math.round((taskCoins + adCoins) * 10) / 10;
-            state.adsWatched++;
-            state.earnedCoins = Math.round((state.earnedCoins + adCoins) * 10) / 10;
-            addPendingAd();
-            document.getElementById("statAds").textContent = state.adsWatched;
-            paint();
-            if(watched >= task.ads) toast("All " + task.ads + " ads are done! Claim your " + coins(taskCoins) + " in the bot.");
-          }, function(reason){
-            sheetAction.disabled = false;
-            paint();
-            if(reason === "notcounted"){
-              hint.textContent = "That ad was not counted (it may have been closed early), so no coins were added. Watch the ad in full to earn 0.1 coins.";
-              toast("Ad not counted. No coins were added.");
-            }else{
-              hint.textContent = "Ads are not available right now, so no coins were added. Please check your connection and try again.";
-              toast("Ads are not available right now. No coins were added.");
-            }
-          });
-        };
-      }
     }
-    paint();
+
+    function playNextAd(){
+      if(currentTask !== task || adRunning || watched >= task.ads) return;
+      adRunning = true;
+      paint("Loading ad " + (watched + 1) + " of " + task.ads + "… please wait.");
+      sheetAction.disabled = true;
+      sheetAction.textContent = "Loading ad " + (watched + 1) + "/" + task.ads + "…";
+      showMonetagAd(function(adCoins){
+        adRunning = false;
+        watched++;
+        taskCoins = Math.round((taskCoins + adCoins) * 10) / 10;
+        state.adsWatched++;
+        state.earnedCoins = Math.round((state.earnedCoins + adCoins) * 10) / 10;
+        addPendingAd();
+        document.getElementById("statAds").textContent = state.adsWatched;
+        if(watched >= task.ads){
+          paint();
+          sheetAction.disabled = false;
+          sheetAction.textContent = "Claim " + coins(taskCoins) + " in the bot";
+          sheetAction.onclick = function(){ completeTask(task, taskCoins); };
+          toast("All " + task.ads + " ads are done! Claim your " + coins(taskCoins) + " in the bot.");
+        }else{
+          /* Auto-continue: next ad opens by itself after a short
+             pause; the button also lets the user start it at once. */
+          paint("Ad " + watched + " done · " + coins(taskCoins) + " earned. Next ad starting…");
+          sheetAction.disabled = false;
+          sheetAction.textContent = "Next ad starting… tap to start now";
+          sheetAction.onclick = function(){
+            if(adTimerId){ clearTimeout(adTimerId); adTimerId = null; }
+            playNextAd();
+          };
+          adTimerId = setTimeout(function(){ adTimerId = null; playNextAd(); }, 2000);
+        }
+      }, function(reason){
+        adRunning = false;
+        paint();
+        sheetAction.disabled = false;
+        sheetAction.textContent = "Watch ad " + (watched + 1) + " (" + watched + "/" + task.ads + ")";
+        sheetAction.onclick = function(){ playNextAd(); };
+        if(reason === "tooearly"){
+          hint.textContent = "Watch the full ad to earn Coins. Closing the ad early earns nothing — please watch the next ad till the end.";
+          toast("Watch the full ad to earn Coins.");
+        }else if(reason === "notcounted"){
+          hint.textContent = "That ad was not counted, so no coins were added. Watch the full ad to earn Coins.";
+          toast("Ad not counted. No coins were added.");
+        }else{
+          hint.textContent = "Ads are not available right now, so no coins were added. Please check your connection and try again.";
+          toast("Ads are not available right now. No coins were added.");
+        }
+      });
+    }
+
+    paint("Starting your ads… please wait.");
+    playNextAd();
   }
 
   function completeTask(task, taskCoins){
