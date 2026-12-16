@@ -137,6 +137,15 @@
   .task .pay span{font-size:11px; color:var(--muted); font-weight:700}
   .task.done{opacity:.62}
   .task.done .pay b{color:var(--muted)}
+  .task.next{border-color:var(--green); box-shadow:0 0 0 2px var(--green-bg)}
+  .claim-banner{display:none; gap:10px; align-items:center; margin:0 14px 10px;
+    background:linear-gradient(140deg,#0f7a4d,#18a058 60%,#37c3a5); color:#fff;
+    border-radius:16px; padding:12px 14px; font-size:13.5px; font-weight:700; line-height:1.45}
+  .claim-banner.show{display:flex}
+  .claim-banner .grow{flex:1; min-width:0}
+  .claim-banner button{flex:0 0 auto; border:0; border-radius:11px; font-weight:800;
+    padding:10px 13px; font-size:13px; background:#fff; color:#0f7a4d}
+  .claim-banner .dismiss{background:transparent; color:#fff; padding:8px 4px; font-size:15px}
   .pill{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
     padding:2.5px 8px; border-radius:999px; background:var(--chip); color:var(--blue-d); margin-bottom:5px}
 
@@ -476,6 +485,12 @@
       </section>
     </div>
 
+    <div class="claim-banner" id="claimBanner" role="status">
+      <span class="grow" id="claimBannerText"></span>
+      <button type="button" id="claimBannerBtn">Add to wallet</button>
+      <button type="button" class="dismiss" id="claimBannerDismiss" aria-label="Dismiss">✕</button>
+    </div>
+
     <nav class="bottomnav" aria-label="App navigation">
       <button class="on" data-nav="home">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
@@ -763,9 +778,15 @@
     return dailyStats[field];
   }
   /* Ads confirmed by Monetag but not yet claimed in the bot. Stored
-     locally so closing the app does not lose them; the Claim button
-     opens the bot with a one-time claim link and the bot credits the
-     coins after checking channel membership. */
+     locally so closing the app does not lose them. Adil (2026-12-16
+     night): NO redirect to the bot after a single task — pending
+     Coins accumulate across all 4 tasks (40 ads/cycle) while the
+     user stays in Tasks. One single bot trip (banner tap) claims up
+     to 40 ads at cycle end / when leaving Tasks; the bot credits
+     after checking channel membership. True background credit is
+     impossible on this free static setup (no public server;
+     Telegram sendData only works from a keyboard button and closes
+     the app), so this is the least-interruptive flow. */
   var claimKey = "aluse_pending_claim_" + (tgUser ? tgUser.id : "guest");
   var pendingClaim = { ads:0, code:null };
   try{
@@ -921,13 +942,14 @@
     if(!pendingClaim.code)
       pendingClaim.code = Math.random().toString(36).slice(2, 12) +
                           Math.random().toString(36).slice(2, 8);
-    pendingClaim.ads = Math.min(pendingClaim.ads + 1, 20);
+    pendingClaim.ads = Math.min(pendingClaim.ads + 1, 200);
     savePendingClaim();
     markStreakActive();
   }
+  var MAX_CLAIM_ADS = 40; /* one full 4-task cycle per bot claim */
   function claimLink(){
     var link = "https://t.me/alusemoney_bot?start=claim_" +
-               pendingClaim.ads + "_" + pendingClaim.code;
+               Math.min(pendingClaim.ads, MAX_CLAIM_ADS) + "_" + pendingClaim.code;
     if(streak.count > 0 && streak.last)
       link += "_s" + streak.count + "_" + streak.last.replace(/-/g, "");
     return link;
@@ -939,14 +961,51 @@
     if(tg4 && tg4.openTelegramLink) tg4.openTelegramLink(url);
     else window.open(url, "_blank", "noopener");
     toast("Adding your coins to your wallet…");
-    /* Batch handed to the bot; start a fresh batch for future ads.
-       If the bot asks you to join the channel first, tap the same
-       claim link in the bot chat again after joining. */
-    claimedCoins = Math.round((claimedCoins + pendingClaim.ads * AD_REWARD_COINS) * 100) / 100;
+    /* Chunk handed to the bot (max 40 ads); any remainder stays
+       pending under a fresh code so nothing is lost or double
+       counted. If the bot asks you to join the channel first, tap
+       the same claim link in the bot chat again after joining. */
+    var chunkAds = Math.min(pendingClaim.ads, MAX_CLAIM_ADS);
+    claimedCoins = Math.round((claimedCoins + chunkAds * AD_REWARD_COINS) * 100) / 100;
     saveClaimedCoins();
-    pendingClaim = { ads:0, code:null };
+    pendingClaim.ads -= chunkAds;
+    pendingClaim.code = pendingClaim.ads > 0
+      ? Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8)
+      : null;
+    claimBannerDismissedFor = -1;
     savePendingClaim();
     render();
+  }
+  /* Claim banner: shown only when a bot trip is actually useful —
+     all 4 tasks completed/locked, or pending >= 10 ads while the
+     user is outside Tasks (incl. reopening the app with pending
+     Coins from a previous session). Never a surprise redirect. */
+  var currentView = "home";
+  var nextTaskId = null;
+  var claimBannerDismissedFor = -1;
+  function allTasksCompleted(){
+    return TASKS.every(function(t){ return isTaskCompleted(t); });
+  }
+  function nextAvailableTask(afterTask){
+    var start = afterTask ? TASKS.indexOf(afterTask) + 1 : 0;
+    for(var i = 0; i < TASKS.length; i++){
+      var t = TASKS[(start + i) % TASKS.length];
+      if(!isTaskCompleted(t)) return t;
+    }
+    return null;
+  }
+  function updateClaimBanner(){
+    var banner = document.getElementById("claimBanner");
+    if(!banner) return;
+    var pendingCoins = Math.round(pendingClaim.ads * AD_REWARD_COINS * 100) / 100;
+    var show = pendingClaim.ads > 0 &&
+      claimBannerDismissedFor !== pendingClaim.ads &&
+      (allTasksCompleted() || (pendingClaim.ads >= 10 && currentView !== "tasks"));
+    banner.classList.toggle("show", !!show);
+    if(show)
+      document.getElementById("claimBannerText").textContent =
+        (allTasksCompleted() ? "🎉 All tasks completed! " : "") +
+        "+" + coins(pendingCoins) + " ready — tap to add to your wallet.";
   }
   var WITHDRAW_LOCKED_MSG = "🔒 Withdraw is locked. You need 1,000 Coins ($10) to withdraw. Please refer your friends to unlock faster.";
   function localTotalCoins(){
@@ -977,7 +1036,7 @@
     var prog = getTaskProgress(task);
     var done = isTaskCompleted(task);
     var b = document.createElement("button");
-    b.className = "task" + (done ? " done" : "");
+    b.className = "task" + (done ? " done" : "") + (!done && task.id === nextTaskId ? " next" : "");
     b.innerHTML =
       '<span class="ic" style="background:' + BG[task.icon] + '">' + ICONS[task.icon] + '</span>' +
       '<span class="body"><span class="pill">' + ({quick:"Quick",survey:"Survey",skill:"Skill"})[task.cat] + '</span>' +
@@ -1091,6 +1150,7 @@
       : "Withdraw unlocks at 1,000 coins ($10).";
     renderTasks(currentFilter);
     renderHistory();
+    updateClaimBanner();
   }
 
   function addHistory(label, display, plus){
@@ -1101,10 +1161,12 @@
   /* ---------- Navigation ---------- */
   var currentFilter = "all";
   function goto(view){
+    currentView = view;
     document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + view); });
     document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("on", b.dataset.nav === view); });
     var scroller = document.querySelector(".scroll");
     if(scroller) scroller.scrollTop = 0;
+    updateClaimBanner();
   }
   document.querySelectorAll("[data-nav]").forEach(function(b){
     b.addEventListener("click", function(){ goto(b.dataset.nav); });
@@ -1276,10 +1338,10 @@
           sheetAction.disabled = false;
           sheetAction.textContent = "🎉 Done — +" + coins(taskCoins);
           sheetAction.onclick = function(){ completeTask(task, taskCoins); };
-          toast("All " + task.ads + " ads are done! +" + coins(taskCoins) + " added to your balance.");
-          /* Invisible sync: hand the batch to the bot automatically
-             so the real DB balance updates without a Claim step.
-             The Done button does the same if auto-open is blocked. */
+          /* Stay in the app: close the sheet back to the Tasks list
+             (completeTask) — NO redirect to the bot chat. Pending
+             Coins accumulate across tasks; one banner tap at cycle
+             end claims them. Done button does the same sooner. */
           adTimerId = setTimeout(function(){
             adTimerId = null;
             if(currentTask === task) completeTask(task, taskCoins);
@@ -1331,8 +1393,15 @@
     addHistory(task.title + " (" + task.ads + " ads)",
                "+" + coins(taskCoins), true);
     closeSheet();
+    goto("tasks"); /* user stays in Tasks to finish all 4 tasks */
+    var next = nextAvailableTask(task);
+    nextTaskId = next ? next.id : null;
     render();
-    openClaimInBot();
+    if(next)
+      toast("✓ Task completed! +" + coins(taskCoins) + " — next: " + next.title);
+    else
+      toast("🎉 All tasks completed! +" + coins(taskCoins) +
+            " — tap Add to wallet below.");
   }
 
   /* ---------- Wallet: USDT payout, BEP20 network ---------- */
@@ -1396,6 +1465,12 @@
   });
   document.getElementById("copyInvite").addEventListener("click", copyInviteMsg);
   document.getElementById("copyInvite2").addEventListener("click", copyInviteMsg);
+
+  document.getElementById("claimBannerBtn").addEventListener("click", openClaimInBot);
+  document.getElementById("claimBannerDismiss").addEventListener("click", function(){
+    claimBannerDismissedFor = pendingClaim.ads;
+    updateClaimBanner();
+  });
 
   render();
   /* Keep refill countdowns fresh and unlock refilled tasks on time. */
