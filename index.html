@@ -350,9 +350,9 @@
         </div>
 
         <div class="stats">
-          <div class="stat"><b id="statTasks">0</b><span>Tasks done</span></div>
+          <div class="stat"><b id="statTasks">0</b><span>Tasks today</span></div>
           <button type="button" class="stat" data-goto="referral" aria-label="Friends referred — open referral page"><b id="statReferrals">0</b><span>Friends referred</span></button>
-          <div class="stat"><b id="statAds">0</b><span>Ads watched</span></div>
+          <div class="stat"><b id="statAds">0</b><span>Ads today</span></div>
         </div>
 
         <button class="refer-banner" data-goto="referral">
@@ -734,6 +734,34 @@
     saveTaskProgress();
     return prog;
   }
+  /* ---------- Daily stats (real-time Home boxes) ----------
+     Adil (2026-12-16): Tasks today / Ads today update instantly,
+     reset on a new calendar day, survive back/reopen, and never
+     double-count (ads increment only on a full valued ad; tasks
+     only inside completeTask's once-per-cycle claimed guard, so a
+     refilled task completed again counts again). Friends referred
+     stays the bot-synced real count. */
+  var dailyStatsKey = "aluse_daily_stats_" + (tgUser ? tgUser.id : "guest");
+  var dailyStats = {date:null, ads:0, tasks:0};
+  try{
+    var savedDaily = JSON.parse(localStorage.getItem(dailyStatsKey) || "null");
+    if(savedDaily && savedDaily.date) dailyStats = savedDaily;
+  }catch(e){}
+  function saveDailyStats(){
+    try{ localStorage.setItem(dailyStatsKey, JSON.stringify(dailyStats)); }catch(e){}
+  }
+  function dailyStatsToday(){
+    if(dailyStats.date !== localDateStr())
+      return {date: localDateStr(), ads:0, tasks:0};
+    return dailyStats;
+  }
+  function bumpDailyStat(field){
+    var today = localDateStr();
+    if(dailyStats.date !== today) dailyStats = {date:today, ads:0, tasks:0};
+    dailyStats[field]++;
+    saveDailyStats();
+    return dailyStats[field];
+  }
   /* Ads confirmed by Monetag but not yet claimed in the bot. Stored
      locally so closing the app does not lose them; the Claim button
      opens the bot with a one-time claim link and the bot credits the
@@ -1018,9 +1046,9 @@
     document.getElementById("paySubmit").textContent = totalCoins >= MIN_WITHDRAW_COINS
       ? "Request withdrawal" : "🔒 Withdraw locked";
 
-    var doneCount = TASKS.filter(function(t){ return isTaskCompleted(t); }).length;
-    document.getElementById("statTasks").textContent = doneCount;
-    document.getElementById("statAds").textContent = state.adsWatched;
+    var todayStats = dailyStatsToday();
+    document.getElementById("statTasks").textContent = todayStats.tasks;
+    document.getElementById("statAds").textContent = todayStats.ads;
     /* Friends referred: real count synced from the bot database via
        the Open button URL (see syncedStats); 0 before first sync.
        Tapping the box opens the Refer tab. */
@@ -1241,7 +1269,8 @@
         state.adsWatched++;
         state.earnedCoins = Math.round((state.earnedCoins + adCoins) * 10) / 10;
         addPendingAd();
-        document.getElementById("statAds").textContent = state.adsWatched;
+        bumpDailyStat("ads");
+        render(); /* balance card + Ads today update instantly */
         if(watched >= task.ads){
           paint();
           sheetAction.disabled = false;
@@ -1297,6 +1326,7 @@
     if(!prog.completedAt) prog.completedAt = Date.now();
     prog.claimed = true;
     saveTaskProgress();
+    bumpDailyStat("tasks");
     state.done[task.id] = true;
     addHistory(task.title + " (" + task.ads + " ads)",
                "+" + coins(taskCoins), true);
