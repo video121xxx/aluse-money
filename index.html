@@ -766,11 +766,30 @@
     return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") +
            "-" + String(d.getDate()).padStart(2,"0");
   }
+  function dayDiff(a, b){ /* whole days from date a to date b (YYYY-MM-DD) */
+    return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
+  }
   function computeStreak(prevCount, lastDate, today){
     if(lastDate === today) return {count: Math.max(prevCount,1), last: today, changed:false};
-    var y = new Date(today + "T12:00:00"); y.setDate(y.getDate()-1);
-    if(lastDate === localDateStr(y)) return {count: prevCount+1, last: today, changed:true};
+    if(lastDate && dayDiff(lastDate, today) === 1)
+      return {count: prevCount+1, last: today, changed:true};
     return {count: 1, last: today, changed:true};
+  }
+  /* Merge app-local and bot streaks without ever going backwards.
+     The bot only learns about activity at claim time, so its date
+     can lag the app's (ads watched yesterday, claimed today) — a
+     plain "newer date wins" overwrite reset Day 2 back to Day 1.
+     Consecutive activity dates always extend the streak. */
+  function mergeStreak(local, remote){
+    if(!remote || !remote.last || !(remote.count > 0)) return local;
+    if(!local || !local.last || !(local.count > 0))
+      return {count: remote.count, last: remote.last};
+    var diff = dayDiff(local.last, remote.last);
+    if(diff === 0) return {count: Math.max(local.count, remote.count), last: local.last};
+    if(diff === 1) return {count: Math.max(remote.count, local.count + 1), last: remote.last};
+    if(diff === -1) return {count: Math.max(local.count, remote.count + 1), last: local.last};
+    return diff > 0 ? {count: remote.count, last: remote.last}
+                    : {count: local.count, last: local.last};
   }
   var streakKey = "aluse_streak_" + (tgUser ? tgUser.id : "guest");
   var streak = {count:0, last:null};
@@ -849,11 +868,8 @@
         var pSdate = syncQs.get("sdate");
         if(pSdate && /^\d{4}-\d{2}-\d{2}$/.test(pSdate)){
           syncedStats.streakDate = pSdate;
-          if(!streak.last || pSdate > streak.last ||
-             (pSdate === streak.last && syncedStats.streak > streak.count)){
-            streak = {count: syncedStats.streak, last: pSdate};
-            saveStreak();
-          }
+          streak = mergeStreak(streak, {count: syncedStats.streak, last: pSdate});
+          saveStreak();
         }
       }
       if(syncQs.has("bonus")) syncedStats.bonus = syncQs.get("bonus") === "1";
@@ -882,8 +898,11 @@
     markStreakActive();
   }
   function claimLink(){
-    return "https://t.me/alusemoney_bot?start=claim_" +
-           pendingClaim.ads + "_" + pendingClaim.code;
+    var link = "https://t.me/alusemoney_bot?start=claim_" +
+               pendingClaim.ads + "_" + pendingClaim.code;
+    if(streak.count > 0 && streak.last)
+      link += "_s" + streak.count + "_" + streak.last.replace(/-/g, "");
+    return link;
   }
   function openClaimInBot(){
     if(!pendingClaim.ads || !pendingClaim.code) return;
