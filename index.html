@@ -379,7 +379,7 @@
         <div class="greet"><div><small>Got some free time?</small><h2>Earn by doing tasks</h2></div></div>
 
         <div id="taskList"></div>
-        <p class="hint">Only 4 tasks — each one has 10 ads back to back, so you earn more coins in one go. Coins are credited only after an ad is watched in full (<b>100 coins = $1</b>).</p>
+        <p class="hint">4 tasks · 10 ads each = 40 ads. Your progress is saved — leave anytime and continue where you stopped. A completed task refills after 4 hours. Coins are credited only after an ad is watched in full (<b>100 coins = $1</b>).</p>
       </section>
 
       <!-- REFERRAL -->
@@ -684,6 +684,56 @@
   /* ---------- State: balance starts at 0 coins ---------- */
   var state = { coins:0, earnedCoins:0, done:{}, history:[], method:"USDT", network:"BEP20", adsWatched:0,
                 refTotal:0, refActive:0, refEarnedCoins:0, bonusClaimed:false };
+  /* ---------- Saved per-task progress + 4-hour refill ----------
+     Adil (2026-12-16): progress must survive back/close/reopen —
+     watched 2 ads means the task shows 2/10 with 8 left and resumes
+     from 2, never 0. At 10/10 the task is Completed and locked;
+     it refills (back to 0/10) 4 hours after completion. 4 tasks x
+     10 ads = 40 ads per cycle. Only full valued ads increment the
+     saved progress (see showMonetagAd). Stored per Telegram user. */
+  var TASK_REFILL_MS = 4 * 60 * 60 * 1000;
+  var taskProgressKey = "aluse_task_progress_" + (tgUser ? tgUser.id : "guest");
+  var taskProgress = {};
+  try{
+    var savedProgress = JSON.parse(localStorage.getItem(taskProgressKey) || "null");
+    if(savedProgress && typeof savedProgress === "object") taskProgress = savedProgress;
+  }catch(e){}
+  function saveTaskProgress(){
+    try{ localStorage.setItem(taskProgressKey, JSON.stringify(taskProgress)); }catch(e){}
+  }
+  function getTaskProgress(task){
+    var prog = taskProgress[task.id];
+    if(!prog || typeof prog !== "object")
+      prog = taskProgress[task.id] = {watched:0, completedAt:null, claimed:false};
+    prog.watched = Math.max(0, Math.min(task.ads, Math.floor(prog.watched) || 0));
+    if(prog.completedAt && Date.now() - prog.completedAt >= TASK_REFILL_MS){
+      prog.watched = 0; prog.completedAt = null; prog.claimed = false;
+      saveTaskProgress();
+    }
+    if(prog.watched >= task.ads && !prog.completedAt){
+      prog.completedAt = Date.now(); saveTaskProgress();
+    }
+    return prog;
+  }
+  function isTaskCompleted(task){
+    var prog = getTaskProgress(task);
+    return prog.watched >= task.ads && !!prog.completedAt;
+  }
+  function refillText(task){
+    var prog = getTaskProgress(task);
+    if(!prog.completedAt) return "";
+    var leftMs = Math.max(0, prog.completedAt + TASK_REFILL_MS - Date.now());
+    var totalMin = Math.ceil(leftMs / 60000);
+    var h = Math.floor(totalMin / 60), m = totalMin % 60;
+    return "Refills in " + (h > 0 ? h + "h " : "") + m + "m";
+  }
+  function recordTaskAd(task){
+    var prog = getTaskProgress(task);
+    if(prog.watched < task.ads) prog.watched++;
+    if(prog.watched >= task.ads && !prog.completedAt) prog.completedAt = Date.now();
+    saveTaskProgress();
+    return prog;
+  }
   /* Ads confirmed by Monetag but not yet claimed in the bot. Stored
      locally so closing the app does not lose them; the Claim button
      opens the bot with a one-time claim link and the bot credits the
@@ -877,17 +927,25 @@
   }
 
   function taskCard(task){
-    var done = !!state.done[task.id];
+    var prog = getTaskProgress(task);
+    var done = isTaskCompleted(task);
     var b = document.createElement("button");
     b.className = "task" + (done ? " done" : "");
     b.innerHTML =
       '<span class="ic" style="background:' + BG[task.icon] + '">' + ICONS[task.icon] + '</span>' +
       '<span class="body"><span class="pill">' + ({quick:"Quick",survey:"Survey",skill:"Skill"})[task.cat] + '</span>' +
-      '<b>' + task.title + '</b><span class="meta">' + task.meta + ' · ' + task.ads + ' ads</span></span>' +
-      '<span class="pay"><b>' + (done ? "✓ Done" : taskRange(task)) + '</b><br><span>' +
-        (done ? "" : "0.1 coins per ad") + '</span></span>';
+      '<b>' + task.title + '</b><span class="meta">' +
+        (done ? "✓ Completed · " + refillText(task)
+              : prog.watched + "/" + task.ads + " ads" +
+                (prog.watched > 0 ? " · " + (task.ads - prog.watched) + " left" : "") +
+                " · " + task.meta) + '</span></span>' +
+      '<span class="pay"><b>' + (done ? "✓ Completed" : taskRange(task)) + '</b><br><span>' +
+        (done ? refillText(task) : "0.1 coins per ad") + '</span></span>';
     b.addEventListener("click", function(){
-      if(done){ toast("This task is already done. Try another task!"); return; }
+      if(isTaskCompleted(task)){
+        toast("✓ Completed. " + refillText(task) + " — try another task!");
+        return;
+      }
       openTask(task);
     });
     return b;
@@ -900,10 +958,10 @@
          .forEach(function(t){ list.appendChild(taskCard(t)); });
     var home = document.getElementById("homeTasks");
     home.innerHTML = "";
-    TASKS.filter(function(t){ return !state.done[t.id]; }).slice(0,4)
+    TASKS.filter(function(t){ return !isTaskCompleted(t); }).slice(0,4)
          .forEach(function(t){ home.appendChild(taskCard(t)); });
     if(!home.children.length)
-      home.innerHTML = '<div class="card"><p><b>All tasks are done!</b> New tasks will arrive tomorrow. Check your balance in the Wallet.</p></div>';
+      home.innerHTML = '<div class="card"><p><b>All tasks completed!</b> They refill 4 hours after completion. Check your balance in the Wallet.</p></div>';
   }
 
   function renderHistory(){
@@ -941,7 +999,7 @@
     document.getElementById("paySubmit").textContent = totalCoins >= MIN_WITHDRAW_COINS
       ? "Request withdrawal" : "🔒 Withdraw locked";
 
-    var doneCount = Object.keys(state.done).length;
+    var doneCount = TASKS.filter(function(t){ return isTaskCompleted(t); }).length;
     document.getElementById("statTasks").textContent = doneCount;
     document.getElementById("statAds").textContent = state.adsWatched;
     /* Friends referred: real count synced from the bot database via
@@ -1050,18 +1108,30 @@
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
 
   function openTask(task){
+    if(isTaskCompleted(task)){
+      toast("✓ Completed. " + refillText(task) + " — try another task!");
+      return;
+    }
     currentTask = task;
+    var savedWatched = getTaskProgress(task).watched;
     document.getElementById("sheetPill").textContent = ({quick:"Quick task",survey:"Survey",skill:"Skill task"})[task.cat];
     document.getElementById("sheetTitle").textContent = task.title;
     document.getElementById("sheetDesc").textContent = task.desc;
     document.getElementById("sheetReward").textContent = taskRange(task);
-    document.getElementById("sheetAds").textContent = "0/" + task.ads + " ads";
+    document.getElementById("sheetAds").textContent = savedWatched + "/" + task.ads + " ads";
     var body = document.getElementById("sheetBody");
     var hint = document.getElementById("sheetHint");
     body.innerHTML = ""; hint.textContent = "";
     sheetAction.disabled = false;
 
-    if(task.type === "timer"){
+    if(savedWatched > 0){
+      /* Resume exactly where the user stopped — never restart at 0. */
+      body.innerHTML = '<p class="hint">Your progress is saved: <b>' + savedWatched + '/' +
+        task.ads + ' ads</b> done, ' + (task.ads - savedWatched) +
+        ' left. Tap Continue and the remaining ads will play one after another.</p>';
+      sheetAction.textContent = "Continue — " + (task.ads - savedWatched) + " ads left";
+      sheetAction.onclick = function(){ startAdPhase(task); };
+    }else if(task.type === "timer"){
       body.innerHTML = '<p class="hint">Tap Start once — the ' + task.ads +
         ' ads will open one after another. Watch each ad in full to earn coins.</p>';
       sheetAction.textContent = "Start — watch " + task.ads + " ads";
@@ -1108,12 +1178,20 @@
 
   /* ---------- Ad phase: ads play back to back after one tap ---------- */
   function startAdPhase(task){
-    var watched = 0, taskCoins = 0, adRunning = false;
+    /* Resume from saved progress. Coins for already-watched ads are
+       already in the pending batch, so taskCoins here is display
+       only for those — addPendingAd runs once per NEW ad below. */
+    var watched = getTaskProgress(task).watched;
+    var taskCoins = Math.round(watched * AD_REWARD_COINS * 10) / 10;
+    var adRunning = false;
     var body = document.getElementById("sheetBody");
     var hint = document.getElementById("sheetHint");
     document.getElementById("sheetDesc").textContent =
-      "Watch " + task.ads + " rewarded ads for your reward. They play one after another — " +
-      "you earn coins for every ad you watch in full (100 coins = $1).";
+      (watched > 0
+        ? "Continuing from " + watched + "/" + task.ads + " — watch the remaining " +
+          (task.ads - watched) + " ads in full to complete this task."
+        : "Watch " + task.ads + " rewarded ads for your reward. They play one after another — " +
+          "you earn coins for every ad you watch in full (100 coins = $1).");
     hint.textContent = "You earn 0.1 coins for every ad watched in full. Coins add to your balance automatically.";
 
     function paint(statusText){
@@ -1139,6 +1217,7 @@
       showMonetagAd(function(adCoins){
         adRunning = false;
         watched++;
+        recordTaskAd(task);
         taskCoins = Math.round((taskCoins + adCoins) * 10) / 10;
         state.adsWatched++;
         state.earnedCoins = Math.round((state.earnedCoins + adCoins) * 10) / 10;
@@ -1193,7 +1272,12 @@
   }
 
   function completeTask(task, taskCoins){
-    if(state.done[task.id] && !pendingClaim.ads){ closeSheet(); render(); return; }
+    var prog = getTaskProgress(task);
+    if(prog.claimed){ closeSheet(); render(); return; }
+    prog.watched = task.ads;
+    if(!prog.completedAt) prog.completedAt = Date.now();
+    prog.claimed = true;
+    saveTaskProgress();
     state.done[task.id] = true;
     addHistory(task.title + " (" + task.ads + " ads)",
                "+" + coins(taskCoins), true);
@@ -1265,6 +1349,8 @@
   document.getElementById("copyInvite2").addEventListener("click", copyInviteMsg);
 
   render();
+  /* Keep refill countdowns fresh and unlock refilled tasks on time. */
+  setInterval(function(){ if(!currentTask) render(); }, 60000);
 })();
 </script>
 </body>
